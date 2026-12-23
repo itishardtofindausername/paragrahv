@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paragrahv</title>
+<meta name="description" content="Short daily lessons on Estonian law">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Paragrahv">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2447cf">
+<style>
+@font-face{font-family:Gabarito;src:url(gabarito-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Gabarito;src:url(gabarito-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+#inst{display:flex;align-items:center;gap:12px;max-width:1080px;margin:auto;padding:14px max(16px,4vw) 0;color:#fff;font-weight:600}#inst span{flex:1}#inst button{padding:0 14px;border-radius:12px;background:#ffffff2b}
+:root{color-scheme:light;--red:#f4502f;--rye:#ffc53d;--map:#2c50dc;--map2:#2141bd;--road:#5676ee;--bg:#fff;--panel:#eef1ff;--line:#c9d2f8;--ink:#101a45;--soft:#4a5588;--blue:#2c50dc;--ok:#0b6b57;--okbg:#d8f5ec;--no:#b3260b;--nobg:#ffe4dd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--map:#131f56;--map2:#0d1640;--road:#26377f;--bg:#0e1533;--panel:#1a2450;--line:#33417f;--ink:#f1f3ff;--soft:#b3bdea;--blue:#8fa6ff;--ok:#7fe3c8;--okbg:#0f3a37;--no:#ffb09f;--nobg:#4a1d1d}}
+:root[data-theme=dark]{color-scheme:dark;--map:#131f56;--map2:#0d1640;--road:#26377f;--bg:#0e1533;--panel:#1a2450;--line:#33417f;--ink:#f1f3ff;--soft:#b3bdea;--blue:#8fa6ff;--ok:#7fe3c8;--okbg:#0f3a37;--no:#ffb09f;--nobg:#4a1d1d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html.lock,html.lock body{overflow:hidden}
+body{margin:0;background:var(--map);color:var(--ink);font:17px/1.5 Gabarito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--rye);outline-offset:3px}
+[hidden]{display:none!important}
+.big{display:block;width:100%;padding:13px 22px;border-radius:16px;font-weight:700;font-size:18px;background:var(--red);color:#fff;box-shadow:0 4px 0 #b52f13}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #b52f13}
+.big:disabled{background:var(--panel);color:var(--soft);box-shadow:none;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#home{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.hero{position:relative;overflow:hidden;background:#2c50dc;color:#fff}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+claude-header{position:relative;display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,4vw,env(safe-area-inset-right,0px)) 12px max(16px,4vw,env(safe-area-inset-left,0px));--claude-color:#fff;--claude-background:transparent}
+claude-header b{font-size:22px;font-weight:800;margin-right:auto}
+.chip{display:flex;align-items:center;gap:6px;font-weight:700}
+.chip svg{width:20px;height:22px}
+.say{position:relative;max-width:1080px;margin:auto;padding:14px max(16px,4vw,env(safe-area-inset-right,0px)) 150px max(16px,4vw,env(safe-area-inset-left,0px))}
+.say h1{font-size:clamp(32px,6vw,50px);font-weight:800;max-width:11em}
+.say p{margin-top:8px;font-size:18px;max-width:24em}
+.goal{margin:16px 0 18px;max-width:300px;font-weight:600;font-size:15px}
+.goal i{display:block;height:12px;border-radius:9px;background:#0d1a5566;margin-top:6px;overflow:hidden}
+.goal i i{margin:0;background:var(--rye);height:100%;border-radius:9px;transition:width .5s}
+.say .big{width:auto;min-width:220px;max-width:320px}
+.hero .m{position:absolute;right:max(3vw,calc(50% - 510px));bottom:12px;width:clamp(120px,22vw,210px)}
+@media(max-width:800px){.bird{display:none}}
+@media(max-width:520px){.say{padding-bottom:178px}.hero .m{width:134px;right:12px}}
+</style>
+<div id="home">
+<section id="learn">
+<header class="hero">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2447cf"/><stop offset="1" stop-color="#6f9bff"/></linearGradient><linearGradient id="ryeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd566"/><stop offset="1" stop-color="#eaa21c"/></linearGradient></defs>
+<rect width="1200" height="460" fill="url(#sky)"/>
+<g fill="#fff" opacity=".22"><path d="M690 120q10-34 52-30 22-34 66-16 40-8 48 30 34 2 34 24H680q-8-4 10-8z"/><path d="M230 60q8-24 40-20 18-26 50-12 30-4 36 22 24 2 24 16H222q-6-3 8-6z"/></g>
+<path d="M0 330q40-34 70-8 30-44 74-10 40-34 80 2 50-36 96 4 40-28 84 0 54-40 100 2 44-30 90 0 50-38 100 2 40-30 84-2 54-34 96 4 44-34 90 0 40-32 84-2 50-36 96 2 30-20 56 2v80H0z" fill="#1d3fae"/>
+<path d="M0 352Q300 318 620 342T1200 330V460H0z" fill="url(#ryeg)"/>
+<path d="M0 392Q340 360 700 386T1200 374V460H0z" fill="#d98f12" opacity=".45"/>
+<g id="rye" stroke="#b87408" stroke-width="3" stroke-linecap="round" fill="#ffe08a"></g>
+<g id="corn"></g>
+<g class="bird" transform="translate(716 108) rotate(-14) scale(.62)"><path d="M0 20Q-46-26-96-24-54-6-30 26q14 14 30 10 34 4 66-18-26-2-40-6Q46-26 30-66 4-30 0 20z" fill="#0c1230"/><path d="M-28 27l-58 22 40-8-26 26 54-32z" fill="#0c1230"/><path d="M4 34q24 2 50-10-20-2-34-2z" fill="#fff"/><path d="M40 14q14 0 26 4-14 8-24 8z" fill="#f4502f"/></g>
+</svg>
+<claude-header><b>Paragrahv</b><span class="chip" title="Day streak"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0c1 5 8 7 8 14a8 8 0 0 1-16 0c0-4 3-5 3-9 2 1 3 3 3 5 2-2 3-6 2-10z" fill="#ffc53d"/></svg><span id="streak">0</span><span class="sr">day streak</span></span><span class="chip" title="Total points"><span id="xp">0</span> XP</span></claude-header>
+<div class="say"><h1>Learn the law you live under</h1><p id="hint">Short lessons on Estonian law, each one checked against the actual act.</p>
+<div class="goal"><span id="goalt">Today: 0 of 30 XP</span><i><i id="goalb" style="width:0"></i></i></div>
+<button class="big" id="go">Start first lesson</button></div>
+<div class="m" id="heroM"></div>
+</header>
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#units{max-width:1080px;margin:auto;padding:34px max(16px,4vw) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:44px 40px;color:#fff}
+.unit h2{font-size:27px;font-weight:800}
+.unit>p{color:#dfe6ff;margin-top:4px}
+.unit .uh{display:flex;gap:14px;align-items:flex-start}
+.unit .uh svg{flex:none;width:50px;height:50px}
+.path{position:relative;margin-top:14px}
+.path>svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:relative;height:138px}
+.node{position:absolute;top:8px;transform:translateX(-50%);width:200px;padding:0;text-align:center;font-weight:600;line-height:1.2;color:#fff}
+.node span{display:grid;place-items:center;width:78px;height:70px;margin:0 auto 14px;border-radius:50%;background:#fff;box-shadow:0 8px 0 #b7c5f7;transition:transform .12s,box-shadow .12s}
+.node svg{width:36px;height:36px}
+.node:active span{transform:translateY(6px);box-shadow:0 2px 0 #b7c5f7}
+.node.done span{background:var(--rye);box-shadow:0 8px 0 #c98a0e}
+.node.next span{background:var(--red);box-shadow:0 8px 0 #a92c11;outline:5px solid #ffffff59;outline-offset:5px}
+.node:disabled{cursor:default;color:#cfd9ff}
+.node:disabled span{background:var(--map2);box-shadow:0 8px 0 #0a144a55}
+</style>
+<div id="inst" hidden><span>Add this to your Home Screen: tap Share, then “Add to Home Screen”.</span><button id="instx">Got it</button></div>
+<div id="units"></div>
+</section>
+
+<style>
+.page{background:var(--bg);min-height:100vh;min-height:100dvh}
+.in{max-width:760px;margin:auto;padding:calc(28px + env(safe-area-inset-top,0px)) max(16px,4vw) 60px}
+.in h1{font-size:38px;font-weight:800}
+.in>p{margin-top:8px;color:var(--soft);max-width:60ch}
+#pm{width:170px;margin:20px auto}
+#prac .big{max-width:340px;margin:18px auto 0}
+.prow{margin-top:34px;display:grid;gap:14px}
+.prow div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-weight:600}
+.prow i{grid-column:1/-1;height:14px;border-radius:9px;background:var(--panel);overflow:hidden}
+.prow i i{display:block;height:100%;background:var(--blue)}
+#find{width:100%;margin-top:18px;padding:12px 16px;font:inherit;font-size:17px;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:14px}
+#rules h2{font-size:23px;margin:30px 0 4px}
+.rule{padding:13px 0;border-bottom:1px solid var(--line)}
+.rule a,.src{color:var(--blue);font-weight:600;font-size:15px}
+.note{font-size:15px;margin-top:30px!important;padding:16px;background:var(--panel);border-radius:14px}
+</style>
+<section id="practice" class="page" hidden><div class="in"><h1>Practice</h1><p id="pt"></p><div id="pm"></div><div id="prac"><button class="big" id="pgo">Review mistakes</button></div><div class="prow" id="prow"></div></div></section>
+<section id="rules" class="page" hidden><div class="in"><h1>Your rulebook</h1><p>Every rule from the lessons you finish lands here, with a link to the act.</p><input id="find" type="search" placeholder="Search rules, e.g. deposit" aria-label="Search rules"><div id="rl"></div>
+<p class="note">Content checked on 23 December 2026 against Riigi Teataja, TTJA, the Ministry of Justice and the business register. The Employment Contracts Act and Penal Code texts used here run until 31 December 2026, so check for a newer version after that. These lessons simplify the law and are not legal advice.</p></div></section>
+
+<style>
+#ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+#ms div{background:var(--panel);border-radius:16px;padding:14px;font-weight:600;font-size:15px;color:var(--soft)}
+#ms b{display:block;font-size:32px;line-height:1.1;color:var(--ink)}
+#wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px;text-align:center;font-size:14px;font-weight:600;color:var(--soft)}
+#wk i{display:grid;place-items:center;height:42px;margin-top:4px;border-radius:12px;background:var(--panel);font-style:normal;color:var(--ink)}
+#wk i.on{background:var(--rye);color:#101a45}#wk i.now{outline:2px solid var(--blue)}
+#me h2{font-size:23px;margin:34px 0 6px}#me p{color:var(--soft)}
+.who{display:flex;align-items:center;gap:12px;margin-top:10px}
+.who>button:first-child{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:16px;font-weight:700;overflow-wrap:anywhere}
+.who>button[aria-pressed=true]{border-color:var(--blue);background:var(--panel)}
+.who small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.av{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:19px}
+.sub{padding:0 14px;border-radius:12px;background:var(--panel);font-weight:700;font-size:16px;color:var(--blue)}
+.form{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.form input,#bk{flex:1 1 180px;width:100%;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px}
+#bk{display:block;margin-top:12px;min-height:84px;resize:vertical;overflow-wrap:anywhere}
+#hi{position:fixed;inset:0;z-index:7;overflow:auto;background:var(--map);color:#fff;display:grid;place-items:center;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px))}
+#hi form{width:100%;max-width:380px}#hi .mm{width:150px;margin:0 auto 14px}#hi h1{font-size:36px;font-weight:800}#hi p{margin-top:8px}
+#hi input{width:100%;margin:20px 0 14px;padding:14px;font:inherit;font-size:18px;text-align:center;border:0;border-radius:16px;background:#fff;color:#101a45}
+</style>
+<section id="me" class="page" hidden><div class="in"><h1 id="mn"></h1><p id="mp"></p><div id="ms"></div><div id="wk" aria-label="Last seven days"></div>
+<div id="people"><h2>People on this device</h2><p>Everyone has their own streak, XP, lessons and mistakes. On your own phones you each have your own app, so this is for sharing one.</p><div id="pl"></div>
+<form class="form" id="addf"><input id="addn" maxlength="24" placeholder="Name" aria-label="Name of the new person" autocomplete="off"><button class="sub">Add person</button></form>
+<form class="form" id="renf"><input id="renn" maxlength="24" aria-label="Your name" autocomplete="off"><button class="sub">Rename</button></form></div>
+<h2>Backup</h2><p id="bp"></p><div class="form"><button class="sub" id="bc">Copy backup</button><button class="sub" id="br">Restore</button></div><textarea id="bk" aria-label="Backup text" placeholder="Paste a backup here, then tap Restore"></textarea><p id="bm" aria-live="polite"></p></div></section>
+<style>
+nav{position:fixed;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:2px solid var(--line)}
+nav button{flex:1 1 auto;max-width:190px;padding:11px 4px;font-size:16px;border-radius:14px;font-weight:700;color:var(--soft)}
+nav button[aria-current]{background:var(--panel);color:var(--blue)}
+nav em{font-style:normal;background:var(--red);color:#fff;border-radius:99px;padding:1px 8px;font-size:14px;margin-left:4px}
+</style>
+<nav aria-label="Main"><button data-v="learn">Learn</button><button data-v="practice">Practice<em id="mc" hidden></em></button><button data-v="rules">Rulebook</button><button data-v="me">Me</button></nav>
+</div>
+
+<style>
+#play{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px;width:100%;max-width:760px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,4vw) 12px}
+.top button{width:44px;font-size:30px;line-height:1;color:var(--soft);padding:0}
+.top i{flex:1;height:16px;border-radius:9px;background:var(--panel);overflow:hidden}
+.top i i{display:block;height:100%;background:var(--rye);transition:width .35s}
+#body{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#q{max-width:680px;margin:auto;padding:14px max(16px,4vw) 30px}
+#q h2{font-size:25px;font-weight:700}
+.kind{color:var(--blue);font-weight:700;margin-bottom:6px}
+.case{display:flex;align-items:flex-end;gap:14px;margin-bottom:20px}
+.case .mm{flex:none;width:84px}
+.case p{position:relative;background:var(--panel);border-radius:18px 18px 18px 4px;padding:14px 16px}
+.opts{display:grid;gap:12px;margin-top:22px}
+.o{width:100%;text-align:left;padding:13px 16px;border:2px solid var(--line);border-radius:16px;font-weight:600;background:var(--bg);box-shadow:0 3px 0 var(--line);line-height:1.3}
+.o.sel{border-color:var(--blue);background:var(--panel);box-shadow:0 3px 0 var(--blue)}
+.o.good{border-color:var(--ok);background:var(--okbg);color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.o.bad{border-color:var(--no);background:var(--nobg);color:var(--no);box-shadow:0 3px 0 var(--no)}
+.o:disabled{cursor:default}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two .o{padding:12px;font-size:16px;overflow-wrap:break-word;hyphens:auto}
+.gone{opacity:.35}
+.gap{font-size:25px;font-weight:600;line-height:1.75;margin-top:14px}
+.gap button{min-width:84px;min-height:46px;padding:0 14px;border-radius:12px;background:var(--panel);border-bottom:3px solid var(--blue);font-weight:700;vertical-align:middle;line-height:1.2}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tiles .o{width:auto;min-width:66px;text-align:center}
+.seq{counter-reset:n;display:grid;gap:10px;margin-top:20px}
+.seq .o::before{counter-increment:n;content:counter(n) ". "}
+.seq .slot{min-height:52px;border:2px dashed var(--line);border-radius:16px}
+#foot{border-top:2px solid var(--line);padding:14px max(16px,4vw) calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+#foot>div{max-width:680px;margin:auto}
+#foot.good{background:var(--okbg);border-color:transparent}#foot.bad{background:var(--nobg);border-color:transparent}
+#fb h3{font-size:21px;margin-bottom:4px}
+#fb{margin-bottom:12px;max-height:38vh;overflow-y:auto}
+.good #fb h3{color:var(--ok)}.bad #fb h3{color:var(--no)}
+#end{position:fixed;inset:0;z-index:6;overflow:auto;background:var(--map);color:#fff;display:grid;place-items:center;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px))}
+#end>div{width:100%;max-width:440px}
+#end .mm{width:190px;margin:0 auto 12px;animation:hop .6s 2}
+@keyframes hop{50%{transform:translateY(-22px)}}
+#end h1{font-size:42px;font-weight:800}
+.stats{display:flex;justify-content:center;gap:34px;margin:22px 0 30px}
+.stats b{display:block;font-size:40px;line-height:1.1;color:var(--rye)}
+</style>
+<div id="play" hidden><div class="top"><button id="x" aria-label="Close lesson">×</button><i><i id="pb" style="width:0"></i></i></div><div id="body"><div id="q"></div></div><div id="foot"><div><div id="fb" aria-live="polite" hidden></div><button class="big" id="check" disabled>Check</button></div></div></div>
+<div id="end" hidden><div><div class="mm" id="em"></div><h1 id="eh"></h1><p id="ep"></p><div class="stats" id="es"></div><button class="big" id="ec">Continue</button></div></div>
+
+<div id="hi" hidden><form id="hif"><div class="mm" id="him"></div><h1>Tere! Who’s learning?</h1><p>Your streak and progress are saved under this name.</p><input id="hin" maxlength="24" placeholder="Your name" aria-label="Your name" autocomplete="given-name"><button class="big">Start learning</button></form></div>
+
+<script>
+{
+/* ---------- Content. mc: first option is correct. gap: first tiles fill the blanks in order. order: listed in the right order.
+   Question ids are lesson id + position, so add new questions at the end of a lesson. ---------- */
+const RT='https://www.riigiteataja.ee/public-api/api/v1/';
+const LAW={PS:['Constitution',RT+'akt/111042025003/blob-html'],TLS:['Employment Contracts Act',RT+'en/akt/527102026004/blob-html'],VÕS:['Law of Obligations Act',RT+'en/akt/510092026001/blob-html'],LS:['Traffic Act',RT+'akt/111072026045/blob-html'],KarS:['Penal Code',RT+'akt/109072026028/blob-html'],
+TTJA1:['TTJA: buying online','https://ttja.ee/sites/default/files/documents/2025-01/Ostmine%20e-poest%20-%20onepager%2017.10.2024.pdf'],TTJA2:['TTJA: doorstep sales','https://ttja.ee/sites/default/files/documents/2025-01/Koduukse%20m%C3%BC%C3%BCk%20-%20onepager_%20viimane%20versioon.pdf'],TTJA3:['TTJA: phone sales','https://ttja.ee/sites/default/files/documents/2025-01/Telefonim%C3%BC%C3%BCk-%20onepager_viimane%20versioon.pdf'],
+JUST:['Ministry of Justice: lease tips','https://www.just.ee/en/useful-tips-concluding-lease-contract'],RENT:['Work in Estonia: rental guide','https://workinestonia.com/wp-content/uploads/2023/05/practical-guidelines-on-rental-agreements-in-estonia-december-2020.pdf'],
+KODA:['Chamber of Commerce: company law','https://www.koda.ee/en/news/overview-commercial-law-amendments-entered-force-1-february'],AR:['e-Business Register','https://ariregister.rik.ee/eng/application/start'],RIK:['RIK: annual report','https://www.rik.ee/en/e-business-register/annual-report']};
+const mc=(q,o,w,s,c)=>({k:'mc',q,o,w,s,c}),tf=(q,a,w,s)=>({k:'tf',q,a,w,s}),match=(o,w,s,q)=>({k:'match',o,w,s,q:q||'Match the Estonian term to its meaning'}),gap=(q,n,o,w,s)=>({k:'gap',q,n,o,w,s}),order=(q,o,w,s)=>({k:'order',q,o,w,s});
+const U=[
+{id:'state',t:'The state',d:'Põhiseadus, the Constitution',i:'col',L:[
+ {t:'Who holds power',Q:[
+  mc('Who holds supreme state power in Estonia?',['The people','The President','The Riigikogu','The Government'],'Supreme power belongs to the people. Every other institution gets its power from them.','PS § 1'),
+  match([['Riigikogu','Parliament'],['Vabariigi Valitsus','Government'],['Riigikohus','Supreme Court'],['õiguskantsler','Chancellor of Justice']],'Parliament, government and courts are kept separate so they balance each other. The Chancellor of Justice checks that laws fit the Constitution.','PS § 4, 139, 149'),
+  mc('How many members does the Riigikogu have?',['101','100','99','120'],'The Riigikogu has 101 members. Regular elections are on the first Sunday of March every fourth year.','PS § 60'),
+  tf('A law can bind you even if it was never published.',0,'Only published laws are binding. That is why Riigi Teataja, the state gazette, matters so much.','PS § 3'),
+  gap('You can vote in Riigikogu elections at __ and stand as a candidate at __.',2,['18','21','16','25'],'The voting age for the Riigikogu is 18. Candidates must be at least 21.','PS § 57, 60'),
+  tf('A 16-year-old Estonian citizen can vote in the local council election where they permanently live.',1,'Local councils have a lower voting age than the Riigikogu: 16.','PS § 156')]},
+ {t:'How a law is made',Q:[
+  order('Put the life of a new law in order',['The Riigikogu passes the act','The President proclaims it','It is published in Riigi Teataja','It becomes binding'],'The Riigikogu passes, the President proclaims, and publication makes it binding.','PS § 3, 107'),
+  mc('The President dislikes a new act. What can they do within 14 days?',['Send it back to the Riigikogu with reasons','Cancel it for good','Rewrite the parts they dislike','Leave it unsigned with no explanation'],'The President can refuse to proclaim an act and return it with reasons, within 14 days of receiving it.','PS § 107'),
+  mc('What are the President’s options now?',['Proclaim it, or ask the Supreme Court to review it','Send it back again','Dissolve the Supreme Court','Block it until the next election'],'After a second, unchanged vote the President must proclaim the act or ask the Supreme Court whether it is constitutional.','PS § 107','The Riigikogu passes the returned act again without changing a word.'),
+  gap('Some laws, like the election act, need a majority of all members: at least __ votes.',1,['51','34','67','101'],'A majority of the full 101 members is 51. Ordinary laws need only a majority of votes cast.','PS § 73, 104'),
+  mc('Which question can NOT go to a referendum?',['Raising a tax','Building a nuclear plant','Changing school rules','A new road safety law'],'Budget, taxes, state financial obligations, treaties and defence matters are kept out of referendums.','PS § 105, 106'),
+  tf('A court must apply a law even if it conflicts with the Constitution.',0,'Courts must set such a law aside, and the Supreme Court can annul it.','PS § 152')]},
+ {t:'Your basic rights',Q:[
+  mc('How long can someone be held without a court’s permission?',['48 hours','24 hours','72 hours','7 days'],'After 48 hours a court has to agree. The person must also be told promptly why they are held.','PS § 20, 21'),
+  tf('If you are accused of a crime, you have to prove your innocence.',0,'Nobody has to prove their own innocence, and you are not guilty until a final conviction.','PS § 22'),
+  match([['süütuse presumptsioon','Innocent until convicted'],['kodu puutumatus','Your home is protected'],['sõnumi saladus','Private letters and messages'],['tagasiulatuv jõud','Retroactive effect']],'Limits on these rights must come from law and be necessary in a democratic society.','PS § 11, 22, 23, 33, 43'),
+  mc('Does the Constitution require you to get permission first?',['No, peaceful assembly needs no prior permission','Yes, from the police','Yes, from the city','Yes, from a court'],'Peaceful assembly needs no prior permission. Other laws can still set limits, so check the notice rules for street events.','PS § 47','You want to hold a peaceful meeting in a park to protest a new building.'),
+  gap('The President serves __ years at a time and must be at least __ years old.',2,['5','40','4','35'],'The term is five years, with no more than two terms in a row. Candidates must be at least 40.','PS § 79, 80'),
+  mc('Can you be punished for it?',['No, it was legal when you did it','Yes, the ban applies backwards','Yes, but only with a fine','Only if you admit it'],'Nobody can be punished for something that was not an offence at the time.','PS § 23','Last month you did something perfectly legal. Today a new act bans it.')]}]},
+{id:'work',t:'Work',d:'Töölepingu seadus, the Employment Contracts Act',i:'case',L:[
+ {t:'Getting hired',Q:[
+  mc('Do you have an employment contract?',['Yes, the missing paper does not make it void','No, only written contracts count','Only after four months','Only if a colleague was a witness'],'Contracts should be in writing, but a missing written form does not void the contract. Paid work under someone’s direction counts.','TLS § 1, 4','You have worked paid shifts at a café for three weeks. Nobody gave you anything to sign.'),
+  match([['tööleping','Employment contract'],['katseaeg','Probation period'],['puhkus','Annual leave'],['ületunnitöö','Overtime']],'These four words appear in almost every Estonian employment contract.','TLS § 4, 10¹, 44, 55'),
+  gap('The standard probation period is __ months.',1,['4','1','6','12'],'Probation is four months. It lets the employer check that your skills and health fit the job.','TLS § 10¹'),
+  mc('Your contract says nothing about when it ends. What does the law assume?',['It has no end date','It lasts one year','It lasts until probation ends','It is not valid'],'An unspecified term is the default. The employer needs a good reason for a fixed term.','TLS § 9'),
+  mc('What is the longest a fixed-term contract can run?',['5 years','1 year','3 years','10 years'],'Fixed terms can run up to five years and need a good reason.','TLS § 9'),
+  tf('As a normal rule, your employer can end the contract on the spot during probation.',0,'Even during probation, at least 15 calendar days’ notice is needed.','TLS § 96')]},
+ {t:'Hours and pay',Q:[
+  gap('Full-time work is presumed to be __ hours a day and __ hours a week.',2,['8','40','7','38'],'Eight hours a day and 40 hours over seven days, unless you agreed on less.','TLS § 43'),
+  match([['Night work','1.25 × pay'],['Overtime paid in money','1.5 × pay'],['Public holiday work','2 × pay']],'Overtime can also be repaid as equal time off. Night work means 22:00 to 6:00.','TLS § 44, 45','Match the work to its pay rate'),
+  mc('What should the shift pay per hour?',['€20','€10','€12.50','€15'],'Work on a public holiday is paid at double the wage.','TLS § 45','You earn €10 an hour and work the shift on Jaanipäev, a public holiday.'),
+  tf('You and your boss can validly agree on a seven-hour shift with no break.',0,'Work longer than six hours needs a break of at least 30 minutes. An agreement without one is void.','TLS § 47'),
+  mc('How much rest must you get in every 24 hours?',['11 hours in a row','8 hours in a row','6 hours in a row','12 hours in total'],'At least 11 consecutive hours a day, plus 48 consecutive hours a week as the standard rule.','TLS § 51, 52'),
+  mc('Your boss wants regular overtime. What is the usual cap on average weekly hours?',['48 hours','40 hours','60 hours','There is no cap'],'The average must stay within 48 hours a week over up to four months. A separate agreement can allow up to 52.','TLS § 46')]},
+ {t:'Leave and leaving',Q:[
+  mc('How much annual leave does a typical employee get?',['28 calendar days','20 calendar days','24 calendar days','35 calendar days'],'The standard is 28 calendar days, so weekends count.','TLS § 55'),
+  mc('Who gets 35 days of annual leave?',['An employee who is 17','Anyone with 10 years of service','Every manager','Anyone working nights'],'Minors get 35 days. So do employees with partial or no work ability.','TLS § 56, 57'),
+  mc('How much notice do you give?',['At least 30 calendar days','14 calendar days','3 months','None'],'You can leave a permanent contract at any time without a reason, with at least 30 calendar days’ notice.','TLS § 85, 98','You have a permanent contract, probation is over, and you simply want to leave.'),
+  tf('An employer can end a permanent contract without giving a reason.',0,'Employers cannot cancel “ordinarily”. They need a legal ground and must explain it in writing.','TLS § 85, 95'),
+  match([['Under 1 year','15 days'],['1 to 5 years','30 days'],['5 to 10 years','60 days'],['10 years or more','90 days']],'When an employer cancels for a legal reason such as redundancy, notice grows with your years of service.','TLS § 97','Match your time at the job to the employer’s notice period'),
+  mc('How long do you have to challenge it?',['30 calendar days','7 calendar days','4 months','3 years'],'Go to the labour dispute committee or court within 30 calendar days of receiving the notice. After that, the dismissal stands.','TLS § 105','You receive a dismissal notice that you believe is unlawful.'),
+  tf('Unused leave is paid out in money when your contract ends.',1,'What you earned and did not use is compensated in money.','TLS § 71')]}]},
+{id:'shop',t:'Shopping',d:'Your rights as a consumer',i:'bag',L:[
+ {t:'Buying online',Q:[
+  mc('Can you send them back?',['Yes, within 14 days and without a reason','Only if they are faulty','Only if the shop agrees','Yes, within 30 days'],'Online purchases come with a 14-day right of withdrawal. You owe no explanation.','TTJA1','You ordered headphones online. They work fine, but you changed your mind.'),
+  mc('When do the 14 days start?',['When you receive the goods','When you click “buy”','When you pay','When the parcel is sent'],'The clock starts on the day the goods are in your hands.','TTJA1'),
+  match([['tarbija','Consumer'],['kaupleja','Trader'],['taganemisõigus','Right of withdrawal'],['kaebus','Complaint']],'Consumer rules apply when a private person buys from a business.','VÕS § 1'),
+  tf('After you withdraw, the trader can keep what you paid for the original delivery.',0,'The refund includes what you paid to have the goods delivered.','TTJA1'),
+  gap('The trader must refund you without delay, and within __ days at the latest.',1,['14','7','30','60'],'Both sides get 14 days: the trader to refund, you to send the goods back.','TTJA1'),
+  mc('Which of these can you usually NOT return after opening?',['A sealed mascara','A desk lamp','A backpack','A keyboard'],'Sealed goods that cannot be returned for health or hygiene reasons lose the right once opened.','TTJA3')]},
+ {t:'When things break',Q:[
+  mc('Is the seller still responsible?',['Yes, sellers answer for defects for two years','No, the first year is over','Only if you bought extra insurance','Only the manufacturer is'],'In a consumer sale the seller is liable for defects that show up within two years.','VÕS § 218','Your new laptop’s screen fails 14 months after you bought it.'),
+  mc('A defect appears in month five. What does the law presume?',['It was there when you got the item','You caused it','The courier caused it','Nothing, you must prove it all'],'For the first year the defect is presumed to have existed from the start, so the seller has to show otherwise.','VÕS § 218'),
+  gap('Tell the seller about a defect within __ months of noticing it.',1,['2','1','6','12'],'Consumers must notify the seller within two months of becoming aware of the defect.','VÕS § 220'),
+  order('You bought something faulty. Put the usual steps in order',['Notice the defect','Notify the seller','Ask for repair or replacement','If that fails, seek a lower price or withdraw'],'Repair or replacement usually comes first. Price reduction or withdrawal follows if that does not work.','VÕS § 220, 222, 223, 224'),
+  tf('If the shop’s own guarantee was six months, it owes you nothing after that.',0,'A guarantee is an extra promise. The two-year legal liability exists alongside it.','VÕS § 218, 230')]},
+ {t:'Pushy sellers',Q:[
+  mc('Can you get out of it?',['Yes, within 14 days','No, you signed','Only the same day','Only with a lawyer'],'Contracts made at your home carry the same 14-day right of withdrawal.','TTJA2','A salesperson talked you into a €900 vacuum cleaner at your kitchen table.'),
+  tf('The 14-day right also applies to shoes you tried on and bought in an ordinary shop.',0,'It covers sales online, by phone or away from the shop. In a store, returning goods you simply changed your mind about depends on shop policy.','TTJA2'),
+  tf('You can withdraw from a contract made over the phone.',1,'Phone sales work like online sales: 14 days, no reason needed.','TTJA3'),
+  mc('What is the right way to withdraw?',['Send a clear written notice, e.g. by email','Stop answering calls','Just refuse the parcel','Post about it online'],'Send the trader a clear statement in writing within 14 days. An email is enough, and it is proof.','TTJA2'),
+  gap('If the seller never told you about the right of withdrawal, you may have it for up to __ months.',1,['12','1','3','6'],'A seller who stays quiet does not benefit from it: the right may last up to 12 months.','TTJA2')]}]},
+{id:'rent',t:'Renting',d:'Üürileping, the residential lease',i:'key',L:[
+ {t:'Moving in',Q:[
+  match([['üürnik','Tenant'],['üürileandja','Landlord'],['tagatisraha','Deposit'],['üürileping','Lease contract']],'Mixing up üürnik and üürileandja in a contract is a classic mistake.','VÕS § 271'),
+  gap('Rent is €500 a month. The deposit can be at most €__.',1,['1500','500','1000','2000'],'A residential deposit is capped at three months’ rent.','RENT'),
+  mc('What is the legal position?',['The lease counts as open-ended','The lease is void','The two years are binding','You must move out within 30 days'],'A lease of over a year that is not in writing becomes open-ended. It cannot be ended before your first year in the home is up.','VÕS § 274','You and the landlord agree out loud on a two-year lease and never write it down.'),
+  tf('A lease can include a €100 penalty for paying rent late.',0,'Contractual penalties for unpaid money are void in home leases. Late-payment interest is allowed, within a cap.','VÕS § 287, 287¹'),
+  mc('Which penalty clause could be valid in a home lease?',['A written one for a serious non-money breach','Any clause you signed','A spoken one for noise','One for late rent'],'It must be agreed in writing, cover a material non-monetary breach and stay within legal caps.','VÕS § 287')]},
+ {t:'Living there',Q:[
+  mc('Who has to sort it out?',['The landlord','You','The housing association, always','You and the landlord split it'],'The landlord must keep the home fit for use during the whole lease.','VÕS § 276, 279','The old boiler dies of age in January and the flat has no hot water.'),
+  mc('Who fixes this one?',['You, as the tenant','The landlord','The previous tenant','The city'],'Minor defects that ordinary upkeep solves are for the tenant to fix at their own cost.','VÕS § 280','A light bulb in your bedroom burns out.'),
+  gap('In an open-ended lease, a rent increase must reach you at least __ days ahead.',1,['30','7','14','90'],'The landlord must give written notice at least 30 days ahead.','VÕS § 299'),
+  tf('A landlord can validly raise the rent with a phone call.',0,'The notice must be in writing and give reasons.','VÕS § 299'),
+  mc('How often can rent normally go up in an open-ended lease?',['Once a year','Every month','Every three months','Never'],'The law presumes the rent can be raised once a year.','VÕS § 299')]},
+ {t:'Moving out',Q:[
+  mc('How much notice ends an open-ended lease in the ordinary way?',['At least 3 months','At least 1 month','At least 2 weeks','At least 6 months'],'Ordinary cancellation takes at least three months’ notice.','JUST'),
+  tf('Telling your landlord in person that you are leaving is enough to end the lease.',0,'Cancellation must be in a form that can be reproduced in writing, such as an email. Otherwise it is void.','VÕS § 325'),
+  mc('Besides the end date and the grounds, what must a landlord’s notice tell you?',['How and by when you can contest it','The next tenant’s name','The price of a new lease','A lawyer’s phone number'],'If it leaves that out, the cancellation is void.','VÕS § 325'),
+  mc('How long do you have to contest it?',['30 days','14 days','3 months','1 year'],'Apply to the lease committee or a court within 30 days of receiving the notice.','VÕS § 326, 329','Your landlord ends the lease right after you asked for a repair. It feels like revenge.'),
+  mc('Does the wear come out of your deposit?',['No, normal wear is not your cost','Yes, all of it','Yes, half of it','Only if you had pets'],'Tenants are not liable for natural wear. A written agreement can change that, so read your lease.','VÕS § 334','After three years the floor is slightly worn. The lease says nothing about it.'),
+  match([['ülesütlemine','Cancellation'],['üürikomisjon','Lease committee'],['etteteatamine','Advance notice'],['loomulik kulumine','Normal wear']],'These are the words to look for in any letter about ending a lease.','VÕS § 325, 326, 334')]}]},
+{id:'road',t:'On the road',d:'Liiklusseadus, the Traffic Act',i:'sign',L:[
+ {t:'Speed and walking',Q:[
+  gap('The basic limit is __ km/h in built-up areas and __ km/h outside them.',2,['50','90','60','110'],'50 in built-up areas and 90 elsewhere, unless signs say otherwise.','LS § 15'),
+  mc('What must you use?',['A reflector or a light','A helmet','A yellow vest','Nothing, it is optional'],'Pedestrians on the road in the dark or in poor visibility need a reflector or a light source.','LS § 22','It is a dark November evening and you are walking along a road.'),
+  match([['helkur','Reflector'],['ülekäigurada','Pedestrian crossing'],['turvavöö','Seat belt'],['kergliikur','E-scooter and similar']],'Kergliikur covers light electric vehicles for one person without a seat.','LS § 2'),
+  mc('How high can the Transport Administration raise the limit on a suitable road outside towns?',['120 km/h','100 km/h','130 km/h','150 km/h'],'The 90 km/h limit can be raised to 120 km/h.','LS § 15'),
+  tf('A driver must give way to a pedestrian who is on a pedestrian crossing.',1,'Drivers must yield, and must approach crossings slowly enough to be able to.','LS § 17, 35'),
+  tf('While the car is moving, a driver may hold a phone as long as it is only for music.',0,'Holding a phone while the vehicle moves is banned, whatever you use it for.','LS § 33')]},
+ {t:'Bikes and scooters',Q:[
+  mc('What is the top speed allowed on an e-scooter?',['25 km/h','20 km/h','30 km/h','50 km/h'],'The limit for a kergliikur is 25 km/h.','LS § 15'),
+  gap('A fastened helmet is compulsory on bikes and e-scooters if you are under __.',1,['16','10','14','18'],'Under 16 it is the law. After that it is just a good idea.','LS § 30, 31'),
+  mc('What does the law say?',['No, it is built for one person','Yes, if you go slowly','Yes, on cycle paths','Yes, if both wear helmets'],'You cannot carry passengers on a vehicle that is not built for them.','LS § 31','A friend wants to hop on the back of your e-scooter for the ride home.'),
+  tf('E-scooters may be ridden on the pavement.',1,'Cycle lanes, cycle paths, shared paths, footpaths and pavements are all allowed.','LS § 32'),
+  mc('When may an e-scooter use the carriageway?',['When the other paths are missing or unusable','Whenever it is faster','Only at night','Always'],'The carriageway is a last resort for e-scooters.','LS § 32'),
+  tf('Cycling with no hands on the handlebars is allowed on an empty road.',0,'Keep at least one hand on the handlebars, on a bike or an e-scooter.','LS § 31')]},
+ {t:'Alcohol limits',Q:[
+  mc('From what blood alcohol level is a car driver over the limit?',['0.20 mg/g','0.00 mg/g','0.50 mg/g','0.80 mg/g'],'The limit for motor vehicle drivers is 0.20 mg/g in blood, or 0.10 mg/l in breath.','LS § 69'),
+  tf('The alcohol rules do not apply to e-scooters.',0,'They do. Riders of bikes, e-scooters and mini mopeds have their own limit.','LS § 69'),
+  gap('For bikes and e-scooters the blood limit is __ mg/g.',1,['0.50','0.20','1.00','1.50'],'0.50 mg/g in blood, or 0.25 mg/l in breath.','LS § 69'),
+  match([['0.20 mg/g','Car driver over the limit'],['0.50 mg/g','Cyclist over the limit'],['1.50 mg/g','Driver counts as intoxicated']],'From 1.50 mg/g a driver counts as intoxicated, even without visible signs. With clear impairment, 0.50 is enough.','LS § 69','Match the blood level to what it means')]}]},
+{id:'crime',t:'Crime and fines',d:'Karistusseadustik, the Penal Code',i:'scale',L:[
+ {t:'What is a crime',Q:[
+  match([['kuritegu','Crime'],['väärtegu','Misdemeanour'],['vangistus','Imprisonment'],['rahatrahv','Misdemeanour fine']],'Every offence is either a crime or a misdemeanour.','KarS § 3'),
+  mc('Which punishment is only for crimes?',['Imprisonment','A fine','Short detention','Losing your driving licence'],'Misdemeanours can bring a fine, detention or a driving ban, but not imprisonment.','KarS § 3'),
+  gap('A child cannot be held criminally responsible before the age of __.',1,['14','12','16','18'],'Criminal responsibility starts at 14.','KarS § 33'),
+  mc('What makes a crime first-degree?',['It can bring over 5 years or life in prison','It involves more than one person','It was planned','The police say so'],'First-degree crimes carry more than five years or life. Everything up to five years is second-degree.','KarS § 4'),
+  tf('If one act is both a crime and a misdemeanour, you are punished for both.',0,'You are punished only for the crime.','KarS § 3'),
+  gap('A prison sentence can last up to __ years, or for life.',1,['20','15','25','30'],'Fixed prison sentences run from 30 days to 20 years.','KarS § 45')]},
+ {t:'Guilt and defence',Q:[
+  mc('Is this a crime by default?',['No, crimes usually need intent','Yes, damage is always a crime','Yes, if it was expensive','Only if you apologise'],'Carelessness is a crime only where the code says so. You may still have to pay for the damage.','KarS § 15','You trip in a shop and smash an expensive vase by accident.'),
+  tf('Being drunk excuses an offence.',0,'Intoxication does not remove guilt, whether you meant to get drunk or not.','KarS § 36'),
+  mc('Can you defend yourself, or must you run?',['You may defend yourself, even if you could run','You must always run first','Only if a witness agrees','Only after calling the police'],'Being able to escape or call for help does not take away the right to defend yourself.','KarS § 28','Someone attacks you in the street. There is a clear way to run.'),
+  mc('Where does self-defence stop being lawful?',['When you deliberately go beyond its limits','When you touch the attacker','When the attacker is hurt at all','When you win'],'Defence must be against an immediate or imminent attack. Intentionally exceeding the limits is punishable.','KarS § 28'),
+  mc('Could breaking the window be lawful?',['Yes, saving a life clearly outweighs a window','No, damage is never allowed','Only with the owner’s consent','Only for police officers'],'An act is lawful if it is necessary against an immediate danger and protects something clearly more important.','KarS § 29','A child is locked in a hot car and losing consciousness. You break the window.'),
+  tf('“I didn’t know it was illegal” always gets you off.',0,'It removes guilt only if the mistake was unavoidable. An avoidable one may only reduce the punishment.','KarS § 39')]},
+ {t:'Punishments',Q:[
+  gap('Misdemeanour fines are counted in fine units. One unit is €__.',1,['8','4','10','20'],'The base amount of a fine unit is €8.','KarS § 47'),
+  mc('A person can be fined up to 300 units for a misdemeanour. What is that in euros?',['€2,400','€300','€1,200','€8,000'],'300 units × €8 = €2,400.','KarS § 47'),
+  mc('How long can detention (arest) for a misdemeanour last?',['Up to 30 days','Up to 48 hours','Up to 90 days','Up to 1 year'],'Detention is capped at 30 days for adults and 10 days for minors.','KarS § 48'),
+  mc('Which version of the law applies?',['The milder new one','The one from the day of the act','The stricter one','The judge picks'],'A law that lightens the punishment works backwards for people not yet finally sentenced. A stricter one does not.','KarS § 5','You are on trial. Before the final judgment, the law changes and the penalty becomes milder.'),
+  tf('If no law covers an act, a court can punish it by comparing it to a similar offence.',0,'Punishment by analogy is banned. No matching offence, no punishment.','KarS § 2')]}]},
+{id:'firm',t:'Your own company',d:'Osaühing (OÜ), the private limited company',i:'stamp',L:[
+ {t:'Starting an OÜ',Q:[
+  match([['osaühing','Private limited company'],['osakapital','Share capital'],['juhatus','Management board'],['äriregister','Business register']],'OÜ is short for osaühing.','AR'),
+  mc('What is the minimum share capital of an OÜ?',['€0.01','€1','€100','€2,500'],'Since February 2023 one cent is enough. Before that it was €2,500.','KODA'),
+  tf('You can found an OÜ and pay in the share capital years later.',0,'That used to be possible. Now the contribution has to be made when the company is founded.','KODA'),
+  mc('Is the owner’s risk always limited to that one cent?',['No, in some cases it can reach €2,500','Yes, always','No, it is unlimited','Yes, after the first year'],'With a tiny share capital, the shareholder can in certain cases still be liable for up to €2,500.','KODA','A friend founds an OÜ with one cent of share capital. Later it goes bankrupt.'),
+  tf('Another company can be the founder of an OÜ.',1,'Founders can be people or legal persons such as companies.','AR')]},
+ {t:'Keeping it legal',Q:[
+  gap('File the annual report within __ months of the end of the financial year.',1,['6','3','9','12'],'Every OÜ has six months after its financial year ends.','RIK'),
+  mc('What is your deadline?',['30 June','31 January','31 March','31 December'],'Six months after 31 December is 30 June.','RIK','Your company’s financial year is the calendar year.'),
+  tf('A company with no activity all year still has to file an annual report.',1,'An empty year still needs a report.','RIK'),
+  mc('What can happen if you never file?',['Fines, and in the end deletion of the company','Nothing, if it is small','Only a reminder','The tax office files it for you'],'The registrar can fine the company and the people responsible, even without a warning, and can end up deleting the company.','RIK'),
+  order('Put the consequences of not filing in order',['Financial year ends','Six-month deadline passes','Six more months go by','Supervision that can end in deletion'],'If the report is still missing six months after the deadline, the registrar opens a supervisory procedure.','RIK')]}]}
+];
+const QS={},LS={};
+U.forEach(u=>u.L.forEach((l,i)=>{l.id=u.id+(i+1);l.u=u;l.i=i;LS[l.id]=l;l.Q.forEach((q,j)=>{q.id=l.id+'-'+j;QS[q.id]=q})}));
+
+/* ---------- Drawing ---------- */
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mascot=m=>{const S='M68 34C66 16 34 14 34 34 34 54 74 56 74 78 74 90 64 96 56 96M32 114C34 132 66 134 66 114 66 94 26 92 26 70 26 58 36 52 44 52';
+ const arms={hi:'M27 76Q8 70 6 50M74 82Q90 90 92 104',yes:'M27 76Q6 64 8 40M74 80Q96 66 93 40',no:'M27 76Q12 88 14 106M74 82Q88 92 86 108'}[m];
+ return `<svg viewBox="-4 -8 108 168" width="100%" style="display:block" aria-hidden="true"><ellipse cx="50" cy="153" rx="34" ry="5" fill="#0a144a" opacity=".28"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M42 126v24h-8M58 126v24h8" stroke="#8f2410" stroke-width="6"/><path d="${arms}" stroke="#c93a1c" stroke-width="7"/><path d="${S}" stroke="#a92c11" stroke-width="22"/><path d="${S}" stroke="#f4502f" stroke-width="17"/><path d="M40 26Q46 19 54 20M30 66Q32 60 38 58" stroke="#ff9a80" stroke-width="4"/></g>
+ <path d="M28 14Q30-4 52-4 74-4 75 14z" fill="#fff"/><path d="M27 12h49v7H27z" fill="#101a45"/><path d="M27 14.500h49v2H27z" fill="#ffc53d"/><path d="M26 19q-14 1-13 7 14 1 26-5z" fill="#101a45"/>
+ <circle cx="42" cy="34" r="9" fill="#fff"/><circle cx="62" cy="34" r="9" fill="#fff"/><circle cx="43" cy="${m=='no'?37:34}" r="4.200" fill="#101a45"/><circle cx="61" cy="${m=='no'?37:34}" r="4.200" fill="#101a45"/>
+ ${m=='no'?'<path d="M46 53q6-6 12 0" fill="none" stroke="#5a1204" stroke-width="3.500" stroke-linecap="round"/>':'<path d="M43 48q9 13 18 1z" fill="#5a1204"/>'}</svg>`};
+const IC={col:'<path d="M4 14 20 4l16 10z"/><path d="M7 17h5v14H7zM17.500 17h5v14h-5zM28 17h5v14h-5zM4 33h32v4H4z"/>',case:'<path d="M14 11V6h12v5h9a2 2 0 0 1 2 2v8H3v-8a2 2 0 0 1 2-2zm3 0h6V9h-6zM3 23h14v4h6v-4h14v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill-rule="evenodd"/>',bag:'<path d="M6 13h28l2 23H4zM12 13a8 8 0 0 1 16 0h-3.500a4.500 4.500 0 0 0-9 0z"/>',key:'<path d="M13 9a11 11 0 1 0 10 15h5v5h5v-5h4v-6H23A11 11 0 0 0 13 9zm0 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill-rule="evenodd"/>',sign:'<path d="M20 3 38 35H2zM18 14v11h4V14zm0 13v4h4v-4z" fill-rule="evenodd"/>',scale:'<path d="M18.500 4h3v4h12v3h-1l5 13a7 6 0 0 1-13 0l5-13h-8v21h7v4h-17v-4h7V11h-8l5 13a7 6 0 0 1-13 0l5-13h-1V8h12z"/>',stamp:'<path d="M14 9a6 6 0 1 1 12 0c0 5-3 7-3 12h10v8H7v-8h10c0-5-3-7-3-12zM5 32h30v4H5z"/>',tick:'<path d="M5 21l6-6 6 6L30 8l6 6-19 19z"/>',lock:'<path d="M9 17v-4a11 11 0 0 1 22 0v4h3v20H6V17zm5 0h12v-4a6 6 0 0 0-12 0z" fill-rule="evenodd"/>'};
+const icon=(n,f)=>`<svg viewBox="0 0 40 40" fill="${f}" aria-hidden="true">${IC[n]}</svg>`;
+{let r='',c='';for(let i=0;i<64;i++){const x=i*19+(i*37%11),y=452-(i*53%46);r+=`<path d="M${x} ${y+30}Q${x-3} ${y-20} ${x+5} ${y-52}" fill="none"/><ellipse cx="${x+7}" cy="${y-62}" rx="4.500" ry="13" transform="rotate(12 ${x+7} ${y-62})" stroke="none"/>`}
+for(let i=0;i<13;i++){const x=40+i*94+(i*41%30),y=424-(i*29%26);c+=`<g transform="translate(${x} ${y})"><path d="M0 0v44" stroke="#2f6b3a" stroke-width="3"/>${[0,51,103,154,206,257,309].map(a=>`<path d="M0 0-6-17 0-13 6-17z" fill="#2b46d6" transform="rotate(${a})"/>`).join('')}<circle r="4.500" fill="#141c66"/></g>`}
+$('rye').innerHTML=r;$('corn').innerHTML=c}
+
+/* ---------- Progress: kept in this browser, and in the viewer's private row when signed in ---------- */
+const GOAL=30,KEY='paragrahv1',KEY2='paragrahv-people',HOSTED=!!window.claude; /* inside Claude each account is one person; elsewhere people share a device */
+const clean=j=>({days:j&&j.days||{},done:j&&j.done||{},miss:j&&j.miss||{}}),get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let who=get(KEY2),S=null,view='learn',ref=null;
+if(HOSTED||!who||!who.list||!who.list.length)who={cur:'p1',list:[{id:'p1',n:''}]}; /* p1 keeps the original key, so older progress still loads */
+if(!who.list.some(x=>x.id===who.cur))who.cur=who.list[0].id;
+const keyOf=id=>id==='p1'?KEY:KEY+'-'+id,me=()=>who.list.find(x=>x.id===who.cur);
+let P=clean(get(keyOf(who.cur)));
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const total=(p=P)=>Object.values(p.days).reduce((a,b)=>a+b,0);
+const streak=(p=P)=>{let n=0,o=p.days[day()]?0:1;while(p.days[day(o)]){n++;o++}return n};
+const missed=()=>Object.keys(P.miss).filter(k=>P.miss[k].o&&QS[k]);
+const merge=r=>{for(const k in r.days||{})P.days[k]=Math.max(P.days[k]||0,+r.days[k]||0);for(const k in r.done||{})P.done[k]=Math.max(P.done[k]||0,+r.done[k]||0);for(const k in r.miss||{}){const m=r.miss[k];if(m&&(!P.miss[k]||m.t>P.miss[k].t))P.miss[k]={o:m.o?1:0,t:+m.t||0}}};
+const local=()=>put(keyOf(who.cur),P);
+let busy=false,again=false;
+const sync=async()=>{if(!ref)return;if(busy){again=true;return}busy=true;
+ try{const s=await ref.get();if(!(s.metadata&&s.metadata.fromCache)){const old=s.exists?JSON.stringify(s.data()):'';if(s.exists)merge(s.data());local();const now=JSON.parse(JSON.stringify(P));if(JSON.stringify(now)!==old)await ref.set(now);if(!S||S.paused)home()}}catch(e){}
+ busy=false;if(again){again=false;sync()}};
+const save=()=>{local();sync()};
+(async()=>{try{if(!window.claude||!claude.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;ref=db.doc('data/users/'+id+'/progress');sync()}catch(e){}})();
+
+/* ---------- Home ---------- */
+const nextOf=u=>u.L.find(l=>!P.done[l.id]);
+const nextLesson=()=>{const started=U.find(u=>nextOf(u)&&u.L.some(l=>P.done[l.id]));const u=started||U.find(nextOf);return u?nextOf(u):null};
+const X=[50,30,66];
+function home(){
+ const t=P.days[day()]||0,st=streak(),n=nextLesson(),ms=missed(),any=total()>0;
+ $('streak').textContent=st;$('xp').textContent=total();
+ $('goalt').textContent=t>=GOAL?`Daily goal reached: ${t} XP`:`Today: ${t} of ${GOAL} XP`;$('goalb').style.width=Math.min(100,t/GOAL*100)+'%';
+ $('hint').textContent=!any?'Short lessons on Estonian law, each one checked against the actual act.':st&&!t?`Do one lesson today to keep your ${st}-day streak.`:n?`Next up: ${n.u.t}, “${n.t}”.`:'You finished every lesson. Keep the rules fresh with practice.';
+ $('go').textContent=S&&S.paused?'Resume lesson':!any?'Start first lesson':n?'Continue':'Practice';
+ $('mc').hidden=!ms.length;$('mc').textContent=ms.length;
+ $('units').innerHTML=U.map(u=>{const nx=nextOf(u),H=u.L.length*138,pts=u.L.map((l,i)=>[X[i],i*138+48]);
+  let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],m=(a[1]+b[1])/2;d+=`C${a[0]} ${m} ${b[0]} ${m} ${b}`}
+  return `<section class="unit"><div class="uh">${icon(u.i,'#ffc53d')}<div><h2>${u.t}</h2><p>${u.d}</p></div></div><div class="path"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--road)" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${u.L.map((l,i)=>{const dn=P.done[l.id],cur=l===nx,lock=!dn&&!cur;
+   return `<div class="stop"><button class="node ${dn?'done':cur?'next':''}" style="left:${X[i]}%" data-l="${l.id}" ${lock?'disabled':''}><span>${dn?icon('tick','#101a45'):lock?icon('lock','#8ea3f3'):icon(u.i,'#fff')}</span>${l.t}${lock?'<b class="sr">, locked until the lesson before it is done</b>':dn?'<b class="sr">, done</b>':''}</button></div>`}).join('')}</div></section>`}).join('');
+ $('pt').textContent=ms.length?`${ms.length} question${ms.length>1?'s':''} you got wrong. Answer each one right to clear it.`:any?'No open mistakes. Mix questions from the lessons you have finished.':'Finish a lesson first. Anything you get wrong will wait for you here.';
+ $('pm').innerHTML=mascot(ms.length?'no':'hi');$('pgo').textContent=ms.length?'Review mistakes':'Mixed practice';$('pgo').disabled=!ms.length&&!Object.keys(P.done).length;
+ $('prow').innerHTML=U.map(u=>{const k=u.L.filter(l=>P.done[l.id]).length;return `<div><span>${u.t}</span><span>${k} of ${u.L.length}</span><i><i style="width:${k/u.L.length*100}%"></i></i></div>`}).join('');
+ rules();mePage()}
+const srcs=s=>{const k=s.split(' ')[0],l=LAW[k];return `<a class="src" href="${l[1]}" target="_blank" rel="noopener">${l[0]}${s.slice(k.length)}</a>`};
+function rules(){const f=$('find').value.trim().toLowerCase();let h='';
+ U.forEach(u=>{const r=u.L.filter(l=>P.done[l.id]).flatMap(l=>l.Q).filter(q=>!f||(q.w+q.q+q.s+(q.o||[]).flat().join(' ')).toLowerCase().includes(f));
+  if(r.length)h+=`<h2>${u.t}</h2>`+r.map(q=>`<div class="rule"><p>${q.w}</p>${q.k=='match'?`<p>${q.o.map(p=>`<b>${p[0]}</b>: ${p[1]}`).join('<br>')}</p>`:''}${srcs(q.s)}</div>`).join('')});
+ $('rl').innerHTML=h||`<p style="margin-top:24px">${f&&Object.keys(P.done).length?'No rule matches that search.':'Nothing here yet. Finish your first lesson and its rules will appear.'}</p>`}
+let arm='';
+function mePage(){const n=me().n,k=Object.keys(P.done).filter(x=>LS[x]).length,st=streak();
+ $('mn').textContent=n||'Your progress';$('mp').textContent=st?`${st}-day streak. Keep it going.`:'Finish a lesson today to start a streak.';
+ $('ms').innerHTML=[[st,'day streak'],[total(),'XP'],[k+'/'+Object.keys(LS).length,'lessons']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+ $('wk').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const x=P.days[day(o)]||0;return `<div>${['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()]}<i class="${x?'on':''} ${o?'':'now'}">${x||'–'}</i></div>`}).join('');
+ $('people').hidden=HOSTED;$('bp').textContent=HOSTED?'Progress here is saved to your Claude account. Copy a backup to move it to the app on your phone.':'Progress is saved on this device only. Copy a backup now and then, or use it to move to a new phone.';
+ if(HOSTED)return;$('renn').placeholder=n||'Your name';
+ $('pl').innerHTML=who.list.map(x=>{const p=x.id===who.cur?P:clean(get(keyOf(x.id)));return `<div class="who"><button data-p="${esc(x.id)}" aria-pressed="${x.id===who.cur}"><span class="av">${esc((x.n||'?').charAt(0).toUpperCase())}</span><span>${esc(x.n||'No name yet')}<small>${streak(p)}-day streak, ${total(p)} XP</small></span></button>${who.list.length>1&&x.id!==who.cur?`<button class="sub" data-del="${esc(x.id)}">${arm===x.id?'Delete for good?':'Remove'}</button>`:''}</div>`}).join('')}
+const switchTo=id=>{if(id!==who.cur){local();who.cur=id;S=null;P=clean(get(keyOf(id)))}put(KEY2,who);arm='';home()};
+const VIEWS=['learn','practice','rules','me'];
+function show(v){view=VIEWS.includes(v)?v:'learn';for(const s of VIEWS)$(s).hidden=s!==view;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+
+/* ---------- Lesson ---------- */
+const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const begin=(ids,lesson)=>{S={ids,lesson,queue:ids.slice(),right:0,first:0,seen:{},c:null};openPlay()};
+const lock=v=>document.documentElement.classList.toggle('lock',!!v);
+const openPlay=()=>{S.paused=0;$('play').hidden=false;$('home').inert=true;lock(1);if(!S.c)deal();else draw()};
+function deal(){const id=S.queue[0],q=QS[id],n=q.o?q.o.length:0,r=[...Array(n).keys()];
+ S.c={id,ord:mix(r),ord2:mix(r),pick:[],bad:0,done:0,ok:0};if(q.k=='order')while(n>1&&S.c.ord.every((v,i)=>v===i))S.c.ord=mix(r);draw();$('body').scrollTop=0}
+function draw(){const c=S.c,q=QS[c.id],k=q.k;let h='',ready=false;const cls=(i,ok)=>c.done?(ok?'good':c.pick.includes(i)?'bad':''):c.pick.includes(i)?'sel':'';
+ if(q.c)h+=`<div class="case"><div class="mm">${mascot(c.done?(c.ok?'yes':'no'):'hi')}</div><p>${q.c}</p></div>`;
+ else h+=`<p class="kind">${{mc:'Choose the answer',tf:'True or false?',match:'Tap the pairs',gap:'Fill the gap',order:'Tap in order'}[k]}</p>`;
+ if(k!='gap')h+=`<h2>${q.q}</h2>`;const dis=c.done?'disabled':'';
+ if(k=='mc'){h+='<div class="opts">'+c.ord.map(i=>`<button class="o ${cls(i,i===0)}" data-i="${i}" ${dis}>${q.o[i]}</button>`).join('')+'</div>';ready=c.pick.length}
+ if(k=='tf'){h+='<div class="opts two">'+[1,0].map(i=>`<button class="o ${cls(i,i===q.a)}" data-i="${i}" ${dis}>${i?'True':'False'}</button>`).join('')+'</div>';ready=c.pick.length}
+ if(k=='gap'){let g=0;h+=`<p class="gap">${q.q.split('__').map((s,j,a)=>{if(j==a.length-1)return s;const p=c.pick[g++];return s+`<button data-u="${g-1}" ${dis} aria-label="Blank ${g}">${p==null?'&nbsp;':q.o[p]}</button>`}).join('')}</p><div class="tiles">${c.ord.map(i=>`<button class="o ${c.done&&i<q.n?'good':c.done&&c.pick.includes(i)?'bad':''} ${!c.done&&c.pick.includes(i)?'gone':''}" data-i="${i}" ${dis||(c.pick.includes(i)?'disabled':'')}>${q.o[i]}</button>`).join('')}</div>`;ready=c.pick.length==q.n}
+ if(k=='order'){h+='<div class="seq">'+q.o.map((_,j)=>{const p=c.pick[j];return p==null?'<div class="slot"></div>':`<button class="o ${c.done?(p===j?'good':'bad'):'sel'}" data-u="${j}" ${dis}>${q.o[p]}</button>`}).join('')+'</div>';if(!c.done)h+='<div class="opts">'+c.ord.filter(i=>!c.pick.includes(i)).map(i=>`<button class="o" data-i="${i}">${q.o[i]}</button>`).join('')+'</div>';ready=c.pick.length==q.o.length}
+ if(k=='match'){h+='<div class="opts two">'+c.ord.map((a,j)=>[['a',a,0],['b',c.ord2[j],1]].map(([s,i,z])=>{const hit=c.pick.includes(i);return `<button class="o ${hit?'good gone':c.sel===s+i?'sel':(c.err||[]).includes(s+i)?'bad':''}" data-m="${s+i}" ${hit?'disabled':''}>${q.o[i][z]}</button>`}).join('')).join('')+'</div>'}
+ $('q').innerHTML=h;$('pb').style.width=S.right/S.ids.length*100+'%';
+ const f=$('foot'),fb=$('fb');f.className=c.done?(c.ok?'good':'bad'):'';fb.hidden=!c.done;
+ if(c.done){const ans=k=='mc'?q.o[0]:k=='gap'?q.o.slice(0,q.n).join(' and '):'';fb.innerHTML=`<h3>${c.ok?['Right!','Exactly.','Correct!'][S.right%3]:ans?'Answer: '+ans:'Not quite'}</h3><p>${q.w}</p>${srcs(q.s)}`}
+ $('check').textContent=c.done?'Continue':k=='match'?'Match all pairs':'Check';$('check').disabled=!c.done&&!ready}
+function grade(){const c=S.c,q=QS[c.id],p=c.pick;c.ok=q.k=='mc'?p[0]===0:q.k=='tf'?p[0]===q.a:q.k=='match'?c.bad<2:p.every((v,i)=>v===i);c.ok=c.ok?1:0;c.done=1;
+ const fresh=!S.seen[c.id];S.seen[c.id]=1;
+ if(c.ok){S.right++;if(fresh)S.first++;if(P.miss[c.id]&&P.miss[c.id].o&&(fresh))P.miss[c.id]={o:0,t:Date.now()}}else P.miss[c.id]={o:1,t:Date.now()};
+ local();draw()}
+function next(){const c=S.c;S.queue.shift();if(!c.ok)S.queue.push(c.id);if(S.queue.length)return deal();finish()}
+function finish(){const n=S.ids.length,x=(S.lesson?10:5)+S.first,l=S.lesson,d=day();P.days[d]=(P.days[d]||0)+x;if(l)P.done[l]=Math.max(P.done[l]||0,Math.round(S.first/n*100)||1);
+ const u=l&&LS[l].u,whole=u&&!nextOf(u);S=null;save();home();$('play').hidden=true;$('home').inert=true;$('end').hidden=false;$('em').innerHTML=mascot('yes');
+ $('eh').textContent=whole?'Unit finished!':l?'Lesson done!':'Nice practice!';$('ep').textContent=l?`${LS[l].t} is in your rulebook.`:'Those rules should stick a little better now.';
+ $('es').innerHTML=[['+'+x,'XP'],[Math.round(finish.f/n*100)+'%','first try'],[streak(),'day streak']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');$('ec').focus()}
+function close(){S&&(S.paused=1);$('play').hidden=true;$('home').inert=false;lock(0);home()}
+const mainBtn=()=>{if(!S||$('check').disabled)return;if(S.c.done){finish.f=S.first;next()}else grade()};
+
+/* ---------- Events ---------- */
+$('q').onclick=e=>{const b=e.target.closest('button');if(!b||!S||S.c.done)return;const c=S.c,q=QS[c.id];
+ if(b.dataset.u!=null){if(c.pick[b.dataset.u]!=null)c.pick.splice(+b.dataset.u,1)}
+ else if(b.dataset.i!=null){const i=+b.dataset.i;if(q.k=='mc'||q.k=='tf')c.pick=[i];else if(q.k=='order'||c.pick.length<q.n)c.pick.push(i)}
+ else if(b.dataset.m){const m=b.dataset.m,o=c.sel;c.err=null;if(!o||o[0]===m[0])c.sel=o===m?null:m;else{c.sel=null;if(o.slice(1)===m.slice(1)){c.pick.push(+m.slice(1));if(c.pick.length==q.o.length)return grade()}else{c.bad++;c.err=[o,m]}}}
+ const at=b.dataset.i!=null?`[data-i="${b.dataset.i}"]`:b.dataset.m?`[data-m="${b.dataset.m}"]`:null;draw();if(at){const n=$('q').querySelector(at);n&&!n.disabled&&n.focus({preventScroll:true})}};
+$('check').onclick=mainBtn;$('x').onclick=close;
+$('ec').onclick=()=>{$('end').hidden=true;$('home').inert=false;lock(0);home()};
+addEventListener('keydown',e=>{if($('play').hidden||!S)return;if(e.key=='Escape')return close();
+ if(e.key=='Enter'&&!$('check').disabled&&!e.target.closest('a')&&e.target!==$('x')&&e.target!==$('check')){e.preventDefault();mainBtn()}
+ if(/^[1-9]$/.test(e.key)&&!S.c.done){const b=$('q').querySelectorAll('.opts .o,.tiles .o')[e.key-1];b&&b.click()}});
+$('units').onclick=e=>{const b=e.target.closest('[data-l]');if(b)begin(mix(LS[b.dataset.l].Q.map(q=>q.id)),b.dataset.l)};
+const practice=()=>{let ids=missed();if(!ids.length)ids=mix(Object.keys(P.done).filter(k=>LS[k]).flatMap(k=>LS[k].Q.map(q=>q.id)));if(ids.length)begin(mix(ids).slice(0,8),null)};
+$('go').onclick=()=>{if(S&&S.paused)return openPlay();const n=nextLesson();n?begin(mix(n.Q.map(q=>q.id)),n.id):practice()};
+$('pgo').onclick=practice;$('find').oninput=rules;
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.v);try{location.hash=b.dataset.v}catch(x){}scrollTo(0,0)}};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)return switchTo(b.dataset.p);const d=b.dataset.del;if(arm!==d){arm=d;return mePage()}who.list=who.list.filter(x=>x.id!==d);try{localStorage.removeItem(keyOf(d))}catch(x){}switchTo(who.cur)};
+$('addf').onsubmit=e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return $('addn').focus();const id='p'+Date.now().toString(36);who.list.push({id,n});$('addn').value='';switchTo(id)};
+$('renf').onsubmit=e=>{e.preventDefault();const n=$('renn').value.trim();if(!n)return $('renn').focus();me().n=n;$('renn').value='';put(KEY2,who);home()};
+$('bc').onclick=async()=>{const t='PARAGRAHV:'+btoa(JSON.stringify(P));$('bk').value=t;$('bk').select();let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch(x){}$('bm').textContent=ok?'Backup copied.':'Select the text above and copy it.'};
+$('br').onclick=()=>{try{const j=JSON.parse(atob($('bk').value.trim().replace(/^PARAGRAHV:/,'')));if(!j.days||!j.done)throw 0;merge(j);save();home();$('bk').value='';$('bm').textContent='Restored. Your best results from both were kept.'}catch(x){$('bm').textContent='That does not look like a Paragrahv backup.'}};
+const hello=()=>{if(HOSTED||me().n)return;$('him').innerHTML=mascot('yes');$('hi').hidden=false;$('home').inert=true;lock(1)};
+$('hif').onsubmit=e=>{e.preventDefault();me().n=$('hin').value.trim()||'Me';put(KEY2,who);$('hi').hidden=true;$('home').inert=false;lock(0);home();scrollTo(0,0)};
+$('heroM').innerHTML=mascot('hi');
+
+const start=d=>{home();show(d&&d.view||location.hash.slice(1));if(d&&d.S&&d.S.c&&QS[d.S.c.id]&&d.S.ids.every(i=>QS[i])){S=d.S;S.paused?home():openPlay()}hello()};
+const hot=window.claude&&claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({view,S}));
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
+}
+{const el=document.getElementById('inst'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;let off=0;
+try{off=localStorage.getItem('paragrahv-inst')}catch(e){}el.hidden=!ios||app||!!off;document.getElementById('instx').onclick=()=>{el.hidden=true;try{localStorage.setItem('paragrahv-inst','1')}catch(e){}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body></html>

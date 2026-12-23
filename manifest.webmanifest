@@ -1,0 +1,30 @@
+{
+ "name": "Paragrahv",
+ "short_name": "Paragrahv",
+ "description": "Short daily lessons on Estonian law",
+ "lang": "en",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2c50dc",
+ "theme_color": "#2447cf",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

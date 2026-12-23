@@ -71,11 +71,16 @@ claude-header b{font-size:22px;font-weight:800;margin-right:auto}
 </header>
 <style>
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#units{max-width:1080px;margin:auto;padding:34px max(16px,4vw) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:44px 40px;color:#fff}
+#stages{display:flex;gap:6px;max-width:1080px;margin:auto;padding:22px max(16px,4vw) 0;color:#fff}
+#stages button{flex:1;padding:8px 6px;border-radius:14px;background:var(--map2);font-weight:700;line-height:1.2}
+#stages button[aria-pressed=true]{background:#fff;color:#101a45}
+#stages small{display:block;font-weight:500;font-size:14px;opacity:.85}
+#stn{max-width:1080px;margin:auto;padding:14px max(16px,4vw) 0;color:#dfe6ff}
+#units{max-width:1080px;margin:auto;padding:26px max(16px,4vw) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:44px 40px;color:#fff}
 .unit h2{font-size:27px;font-weight:800}
 .unit>p{color:#dfe6ff;margin-top:4px}
 .unit .uh{display:flex;gap:14px;align-items:flex-start}
-.unit .uh svg{flex:none;width:50px;height:50px}
+.unit .uh>svg{flex:none;width:50px;height:50px}
 .path{position:relative;margin-top:14px}
 .path>svg{position:absolute;inset:0;width:100%;height:100%}
 .stop{position:relative;height:138px}
@@ -88,6 +93,7 @@ claude-header b{font-size:22px;font-weight:800;margin-right:auto}
 .node:disabled{cursor:default;color:#cfd9ff}
 .node:disabled span{background:var(--map2);box-shadow:0 8px 0 #0a144a55}
 </style>
+<div id="stages" role="group" aria-label="Stage"></div><p id="stn"></p>
 <div id="inst" hidden><span>Add this to your Home Screen: tap Share, then “Add to Home Screen”.</span><button id="instx">Got it</button></div>
 <div id="units"></div>
 </section>
@@ -99,7 +105,7 @@ claude-header b{font-size:22px;font-weight:800;margin-right:auto}
 .in>p{margin-top:8px;color:var(--soft);max-width:60ch}
 #pm{width:170px;margin:20px auto}
 #prac .big{max-width:340px;margin:18px auto 0}
-.prow{margin-top:34px;display:grid;gap:14px}
+.prow{margin-top:34px;display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 .prow div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-weight:600}
 .prow i{grid-column:1/-1;height:14px;border-radius:9px;background:var(--panel);overflow:hidden}
 .prow i i{display:block;height:100%;background:var(--blue)}
@@ -111,7 +117,7 @@ claude-header b{font-size:22px;font-weight:800;margin-right:auto}
 </style>
 <section id="practice" class="page" hidden><div class="in"><h1>Practice</h1><p id="pt"></p><div id="pm"></div><div id="prac"><button class="big" id="pgo">Review mistakes</button></div><div class="prow" id="prow"></div></div></section>
 <section id="rules" class="page" hidden><div class="in"><h1>Your rulebook</h1><p>Every rule from the lessons you finish lands here, with a link to the act.</p><input id="find" type="search" placeholder="Search rules, e.g. deposit" aria-label="Search rules"><div id="rl"></div>
-<p class="note">Content checked on 23 December 2026 against Riigi Teataja, TTJA, the Ministry of Justice and the business register. The Employment Contracts Act and Penal Code texts used here run until 31 December 2026, so check for a newer version after that. These lessons simplify the law and are not legal advice.</p></div></section>
+<p class="note">Content checked on 23 December 2026 against Riigi Teataja, the Tax and Customs Board, TTJA, the Chancellor of Justice, the Ministry of Justice and the business register. The Employment Contracts Act and Penal Code texts used here run until 31 December 2026, so check for a newer version after that. Tax figures cover 2026 and 2027 as announced. These lessons simplify the law and are not legal or tax advice.</p></div></section>
 
 <style>
 #ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
@@ -204,10 +210,12 @@ const RT='https://www.riigiteataja.ee/public-api/api/v1/';
 const LAW={PS:['Constitution',RT+'akt/111042025003/blob-html'],TLS:['Employment Contracts Act',RT+'en/akt/527102026004/blob-html'],VÕS:['Law of Obligations Act',RT+'en/akt/510092026001/blob-html'],LS:['Traffic Act',RT+'akt/111072026045/blob-html'],KarS:['Penal Code',RT+'akt/109072026028/blob-html'],
 TTJA1:['TTJA: buying online','https://ttja.ee/sites/default/files/documents/2025-01/Ostmine%20e-poest%20-%20onepager%2017.10.2024.pdf'],TTJA2:['TTJA: doorstep sales','https://ttja.ee/sites/default/files/documents/2025-01/Koduukse%20m%C3%BC%C3%BCk%20-%20onepager_%20viimane%20versioon.pdf'],TTJA3:['TTJA: phone sales','https://ttja.ee/sites/default/files/documents/2025-01/Telefonim%C3%BC%C3%BCk-%20onepager_viimane%20versioon.pdf'],
 JUST:['Ministry of Justice: lease tips','https://www.just.ee/en/useful-tips-concluding-lease-contract'],RENT:['Work in Estonia: rental guide','https://workinestonia.com/wp-content/uploads/2023/05/practical-guidelines-on-rental-agreements-in-estonia-december-2020.pdf'],
-KODA:['Chamber of Commerce: company law','https://www.koda.ee/en/news/overview-commercial-law-amendments-entered-force-1-february'],AR:['e-Business Register','https://ariregister.rik.ee/eng/application/start'],RIK:['RIK: annual report','https://www.rik.ee/en/e-business-register/annual-report']};
+KODA:['Chamber of Commerce: company law','https://www.koda.ee/en/news/overview-commercial-law-amendments-entered-force-1-february'],AR:['e-Business Register','https://ariregister.rik.ee/eng/application/start'],
+ÄS:['Commercial Code',RT+'en/akt/527022024004/blob-html'],MSVS:['Response to letters act','https://www.riigiteataja.ee/akt/125102016016.pdf'],OK:['Chancellor of Justice: answering letters','https://www.oiguskantsler.ee/sites/default/files/2024-11/6iguskantsleri_soovitus_rae_vallavalitsuse_kontrollkaik_0.pdf'],CHAL:['Tax and Customs Board: challenging a decision','https://emta.ee/eraklient/maksud-ja-tasumine/tasumine-volad/haldusakti-voi-toimingu-vaidlustamine'],EJ:['e-Justice: administrative appeals','https://e-justice.europa.eu/pdf-export/1055_et'],
+EMTA27:['Tax and Customs Board: 2027 taxes','https://emta.ee/uudised/maksumuudatused-2027-aastal'],RATES:['Tax and Customs Board: rates','https://www.emta.ee/maksumaarad'],DECL:['Tax and Customs Board: tax return','https://emta.ee/node/189'],GIFT:['Tax and Customs Board: gifts and inheritance','https://emta.ee/eraklient/maksud-ja-tasumine/maksustatavad-tulud/kinnisvara-voorandamine/kinnisvara-saamine-paranduseks-voi-kingituseks'],HOME:['Tax and Customs Board: selling a home','https://emta.ee/eraklient/maksud-ja-tasumine/maksustatavad-tulud/kinnisvara-voorandamine/elukoha-voorandamine'],RELIEF:['Tax and Customs Board: reliefs','https://emta.ee/eraklient/maksud-ja-tasumine/maksusoodustused'],INV:['Tax and Customs Board: investments','https://emta.ee/eraklient/maksud-ja-tasumine/maksustatavad-tulud/vaartpaberid-ja-investeerimiskonto'],TAXDIV:['Tax and Customs Board: income and social tax','https://emta.ee/ariklient/maksud-ja-tasumine/tulumaks-ja-sotsiaalmaks'],SPORT:['Tax and Customs Board: health and sport','https://www.emta.ee/ariklient/maksud-ja-tasumine/tulumaks-ja-sotsiaalmaks/erisoodustused/tervise-ja-spordikulud'],CAR:['Tax and Customs Board: using your own car','https://emta.ee/ariklient/maksud-ja-tasumine/tulumaks-ja-sotsiaalmaks/erisoodustused/transpordiks-kasutatakse-isiklikku-soiduautot'],ATAD:['Tax and Customs Board: anti-avoidance rules','https://emta.ee/ariklient/kasumi-maksustamisest-korvalehoidumise-vastased-meetmed-atad'],RK:['Supreme Court, case 3-18-1740','https://www.riigikohus.ee/et/printpdf/26238'],RIK:['RIK: annual report','https://www.rik.ee/en/e-business-register/annual-report']};
 const mc=(q,o,w,s,c)=>({k:'mc',q,o,w,s,c}),tf=(q,a,w,s)=>({k:'tf',q,a,w,s}),match=(o,w,s,q)=>({k:'match',o,w,s,q:q||'Match the Estonian term to its meaning'}),gap=(q,n,o,w,s)=>({k:'gap',q,n,o,w,s}),order=(q,o,w,s)=>({k:'order',q,o,w,s});
 const U=[
-{id:'state',t:'The state',d:'Põhiseadus, the Constitution',i:'col',L:[
+{id:'state',s:1,t:'The state I',d:'Põhiseadus, the Constitution',i:'col',L:[
  {t:'Who holds power',Q:[
   mc('Who holds supreme state power in Estonia?',['The people','The President','The Riigikogu','The Government'],'Supreme power belongs to the people. Every other institution gets its power from them.','PS § 1'),
   match([['Riigikogu','Parliament'],['Vabariigi Valitsus','Government'],['Riigikohus','Supreme Court'],['õiguskantsler','Chancellor of Justice']],'Parliament, government and courts are kept separate so they balance each other. The Chancellor of Justice checks that laws fit the Constitution.','PS § 4, 139, 149'),
@@ -229,7 +237,7 @@ const U=[
   mc('Does the Constitution require you to get permission first?',['No, peaceful assembly needs no prior permission','Yes, from the police','Yes, from the city','Yes, from a court'],'Peaceful assembly needs no prior permission. Other laws can still set limits, so check the notice rules for street events.','PS § 47','You want to hold a peaceful meeting in a park to protest a new building.'),
   gap('The President serves __ years at a time and must be at least __ years old.',2,['5','40','4','35'],'The term is five years, with no more than two terms in a row. Candidates must be at least 40.','PS § 79, 80'),
   mc('Can you be punished for it?',['No, it was legal when you did it','Yes, the ban applies backwards','Yes, but only with a fine','Only if you admit it'],'Nobody can be punished for something that was not an offence at the time.','PS § 23','Last month you did something perfectly legal. Today a new act bans it.')]}]},
-{id:'work',t:'Work',d:'Töölepingu seadus, the Employment Contracts Act',i:'case',L:[
+{id:'work',s:1,t:'Work I',d:'Töölepingu seadus, the Employment Contracts Act',i:'case',L:[
  {t:'Getting hired',Q:[
   mc('Do you have an employment contract?',['Yes, the missing paper does not make it void','No, only written contracts count','Only after four months','Only if a colleague was a witness'],'Contracts should be in writing, but a missing written form does not void the contract. Paid work under someone’s direction counts.','TLS § 1, 4','You have worked paid shifts at a café for three weeks. Nobody gave you anything to sign.'),
   match([['tööleping','Employment contract'],['katseaeg','Probation period'],['puhkus','Annual leave'],['ületunnitöö','Overtime']],'These four words appear in almost every Estonian employment contract.','TLS § 4, 10¹, 44, 55'),
@@ -252,7 +260,7 @@ const U=[
   match([['Under 1 year','15 days'],['1 to 5 years','30 days'],['5 to 10 years','60 days'],['10 years or more','90 days']],'When an employer cancels for a legal reason such as redundancy, notice grows with your years of service.','TLS § 97','Match your time at the job to the employer’s notice period'),
   mc('How long do you have to challenge it?',['30 calendar days','7 calendar days','4 months','3 years'],'Go to the labour dispute committee or court within 30 calendar days of receiving the notice. After that, the dismissal stands.','TLS § 105','You receive a dismissal notice that you believe is unlawful.'),
   tf('Unused leave is paid out in money when your contract ends.',1,'What you earned and did not use is compensated in money.','TLS § 71')]}]},
-{id:'shop',t:'Shopping',d:'Your rights as a consumer',i:'bag',L:[
+{id:'shop',s:1,t:'Shopping I',d:'Your rights as a consumer',i:'bag',L:[
  {t:'Buying online',Q:[
   mc('Can you send them back?',['Yes, within 14 days and without a reason','Only if they are faulty','Only if the shop agrees','Yes, within 30 days'],'Online purchases come with a 14-day right of withdrawal. You owe no explanation.','TTJA1','You ordered headphones online. They work fine, but you changed your mind.'),
   mc('When do the 14 days start?',['When you receive the goods','When you click “buy”','When you pay','When the parcel is sent'],'The clock starts on the day the goods are in your hands.','TTJA1'),
@@ -272,7 +280,7 @@ const U=[
   tf('You can withdraw from a contract made over the phone.',1,'Phone sales work like online sales: 14 days, no reason needed.','TTJA3'),
   mc('What is the right way to withdraw?',['Send a clear written notice, e.g. by email','Stop answering calls','Just refuse the parcel','Post about it online'],'Send the trader a clear statement in writing within 14 days. An email is enough, and it is proof.','TTJA2'),
   gap('If the seller never told you about the right of withdrawal, you may have it for up to __ months.',1,['12','1','3','6'],'A seller who stays quiet does not benefit from it: the right may last up to 12 months.','TTJA2')]}]},
-{id:'rent',t:'Renting',d:'Üürileping, the residential lease',i:'key',L:[
+{id:'rent',s:1,t:'Renting I',d:'Üürileping, the residential lease',i:'key',L:[
  {t:'Moving in',Q:[
   match([['üürnik','Tenant'],['üürileandja','Landlord'],['tagatisraha','Deposit'],['üürileping','Lease contract']],'Mixing up üürnik and üürileandja in a contract is a classic mistake.','VÕS § 271'),
   gap('Rent is €500 a month. The deposit can be at most €__.',1,['1500','500','1000','2000'],'A residential deposit is capped at three months’ rent.','RENT'),
@@ -292,7 +300,7 @@ const U=[
   mc('How long do you have to contest it?',['30 days','14 days','3 months','1 year'],'Apply to the lease committee or a court within 30 days of receiving the notice.','VÕS § 326, 329','Your landlord ends the lease right after you asked for a repair. It feels like revenge.'),
   mc('Does the wear come out of your deposit?',['No, normal wear is not your cost','Yes, all of it','Yes, half of it','Only if you had pets'],'Tenants are not liable for natural wear. A written agreement can change that, so read your lease.','VÕS § 334','After three years the floor is slightly worn. The lease says nothing about it.'),
   match([['ülesütlemine','Cancellation'],['üürikomisjon','Lease committee'],['etteteatamine','Advance notice'],['loomulik kulumine','Normal wear']],'These are the words to look for in any letter about ending a lease.','VÕS § 325, 326, 334')]}]},
-{id:'road',t:'On the road',d:'Liiklusseadus, the Traffic Act',i:'sign',L:[
+{id:'road',s:1,t:'On the road I',d:'Liiklusseadus, the Traffic Act',i:'sign',L:[
  {t:'Speed and walking',Q:[
   gap('The basic limit is __ km/h in built-up areas and __ km/h outside them.',2,['50','90','60','110'],'50 in built-up areas and 90 elsewhere, unless signs say otherwise.','LS § 15'),
   mc('What must you use?',['A reflector or a light','A helmet','A yellow vest','Nothing, it is optional'],'Pedestrians on the road in the dark or in poor visibility need a reflector or a light source.','LS § 22','It is a dark November evening and you are walking along a road.'),
@@ -312,7 +320,7 @@ const U=[
   tf('The alcohol rules do not apply to e-scooters.',0,'They do. Riders of bikes, e-scooters and mini mopeds have their own limit.','LS § 69'),
   gap('For bikes and e-scooters the blood limit is __ mg/g.',1,['0.50','0.20','1.00','1.50'],'0.50 mg/g in blood, or 0.25 mg/l in breath.','LS § 69'),
   match([['0.20 mg/g','Car driver over the limit'],['0.50 mg/g','Cyclist over the limit'],['1.50 mg/g','Driver counts as intoxicated']],'From 1.50 mg/g a driver counts as intoxicated, even without visible signs. With clear impairment, 0.50 is enough.','LS § 69','Match the blood level to what it means')]}]},
-{id:'crime',t:'Crime and fines',d:'Karistusseadustik, the Penal Code',i:'scale',L:[
+{id:'crime',s:1,t:'Crime and fines I',d:'Karistusseadustik, the Penal Code',i:'scale',L:[
  {t:'What is a crime',Q:[
   match([['kuritegu','Crime'],['väärtegu','Misdemeanour'],['vangistus','Imprisonment'],['rahatrahv','Misdemeanour fine']],'Every offence is either a crime or a misdemeanour.','KarS § 3'),
   mc('Which punishment is only for crimes?',['Imprisonment','A fine','Short detention','Losing your driving licence'],'Misdemeanours can bring a fine, detention or a driving ban, but not imprisonment.','KarS § 3'),
@@ -333,7 +341,7 @@ const U=[
   mc('How long can detention (arest) for a misdemeanour last?',['Up to 30 days','Up to 48 hours','Up to 90 days','Up to 1 year'],'Detention is capped at 30 days for adults and 10 days for minors.','KarS § 48'),
   mc('Which version of the law applies?',['The milder new one','The one from the day of the act','The stricter one','The judge picks'],'A law that lightens the punishment works backwards for people not yet finally sentenced. A stricter one does not.','KarS § 5','You are on trial. Before the final judgment, the law changes and the penalty becomes milder.'),
   tf('If no law covers an act, a court can punish it by comparing it to a similar offence.',0,'Punishment by analogy is banned. No matching offence, no punishment.','KarS § 2')]}]},
-{id:'firm',t:'Your own company',d:'Osaühing (OÜ), the private limited company',i:'stamp',L:[
+{id:'firm',s:1,t:'Your own company I',d:'Osaühing (OÜ), the private limited company',i:'stamp',L:[
  {t:'Starting an OÜ',Q:[
   match([['osaühing','Private limited company'],['osakapital','Share capital'],['juhatus','Management board'],['äriregister','Business register']],'OÜ is short for osaühing.','AR'),
   mc('What is the minimum share capital of an OÜ?',['€0.01','€1','€100','€2,500'],'Since February 2023 one cent is enough. Before that it was €2,500.','KODA'),
@@ -345,7 +353,221 @@ const U=[
   mc('What is your deadline?',['30 June','31 January','31 March','31 December'],'Six months after 31 December is 30 June.','RIK','Your company’s financial year is the calendar year.'),
   tf('A company with no activity all year still has to file an annual report.',1,'An empty year still needs a report.','RIK'),
   mc('What can happen if you never file?',['Fines, and in the end deletion of the company','Nothing, if it is small','Only a reminder','The tax office files it for you'],'The registrar can fine the company and the people responsible, even without a warning, and can end up deleting the company.','RIK'),
-  order('Put the consequences of not filing in order',['Financial year ends','Six-month deadline passes','Six more months go by','Supervision that can end in deletion'],'If the report is still missing six months after the deadline, the registrar opens a supervisory procedure.','RIK')]}]}
+  order('Put the consequences of not filing in order',['Financial year ends','Six-month deadline passes','Six more months go by','Supervision that can end in deletion'],'If the report is still missing six months after the deadline, the registrar opens a supervisory procedure.','RIK')]}]},
+/* ---------- Added in the second edition: more basics ---------- */
+{id:'office',s:1,t:'Dealing with the state',d:'Teabenõue, vaie and going to court',i:'desk',L:[
+ {t:'Asking questions',Q:[
+  match([['teabenõue','Request for existing information'],['selgitustaotlus','Request for an explanation'],['märgukiri','Suggestion or memo'],['vaie','Formal challenge to a decision']],'The type of letter decides how fast the office must react.','OK','Match the letter to what it does'),
+  gap('An office must answer a request for existing information within __ working days.',1,['5','10','15','30'],'A teabenõue must be answered without delay, at the latest within five working days.','OK'),
+  mc('How long can the answer take?',['30 calendar days','5 working days','3 months','There is no limit'],'Explanations take thought, so the limit is 30 calendar days from registration.','MSVS § 6','You ask the city to explain why a parking rule applies to your street.'),
+  tf('An office can ignore your letter because you gave it the wrong title.',0,'The office must look at what you actually want, not at the heading.','OK'),
+  mc('You wrote to the wrong office. What should it do?',['Forward the letter within 5 working days','Return it to you without an explanation','Wait until you notice the mistake yourself','Charge you a fee and then forward it'],'It passes the letter to the right office within five working days and lets you know.','MSVS § 5'),
+  tf('In exceptional cases an answer can take up to two months, but you must be told.',1,'The extension is only for questions that need deeper research.','MSVS § 6')]},
+ {t:'Fighting a decision',Q:[
+  gap('You normally have __ days to file a challenge (vaie) against a decision.',1,['30','10','60','90'],'The usual limit is 30 days, unless a special act says otherwise.','CHAL'),
+  mc('When do the 30 days start?',['When the decision is delivered or made known to you','When the official signs the decision in the office','When you first decide that you disagree with it','At the end of the month in which it was made'],'Keep the envelope or the email: the delivery date matters.','CHAL'),
+  tf('You must always file a challenge with the office before going to court.',0,'It is usually optional. Some special acts do require it, so check the decision’s last paragraph.','EJ'),
+  mc('How long do you have to go to court?',['30 days from the reply','7 days from the reply','1 year from the reply','You have lost the right'],'A rejected challenge opens a new 30-day window for the administrative court.','CHAL','You filed a challenge and the office rejected it.'),
+  mc('You missed the deadline because you were in hospital. What can you do?',['Ask for the deadline to be restored','Nothing at all','Send the challenge with an earlier date','Pay a fine to continue'],'A deadline missed for a good reason can be restored if you ask and explain.','CHAL'),
+  order('Put the usual route in order',['The decision reaches you','You file a challenge','The office rejects it','You go to the administrative court'],'Each step has its own 30-day clock.','CHAL')]}]},
+{id:'tax',s:1,t:'Taxes I',d:'What you pay and why',i:'coin',L:[
+ {t:'Your pay slip',Q:[
+  match([['tulumaks','Income tax'],['sotsiaalmaks','Social tax'],['käibemaks','VAT'],['maksuvaba tulu','Basic exemption']],'These four words explain most of what happens to your money.','EMTA27'),
+  gap('The income tax rate is __%.',1,['22','20','24','33'],'It is 22% in 2026 and stays 22% in 2027.','EMTA27'),
+  mc('How much can you earn each month before income tax applies?',['€700','€500','€654','€1,000'],'The basic exemption is €700 a month or €8,400 a year, whatever you earn.','EMTA27'),
+  mc('Can you use the €700 exemption at both?',['No, only at one employer','Yes, €700 at each','Yes, but only if both agree','No, two jobs cancel it'],'You apply for it with one employer only.','EMTA27','You have two part-time jobs.'),
+  mc('Who pays the 33% social tax on a salary?',['The employer, on top of gross pay','You, out of net pay','You and the employer, half each','Nobody, it is optional'],'You do not see it on your bank account, but it makes you cost more than your gross salary.','EMTA27'),
+  gap('For unemployment insurance you pay __% and your employer pays __%.',2,['1.6','0.8','3.2','2'],'1.6% comes from your pay and 0.8% from the employer.','EMTA27'),
+  mc('Ignoring pension and unemployment payments, how much income tax is that?',['€220','€374','€154','€340'],'€1,700 − €700 = €1,000, and 22% of that is €220.','EMTA27','Your gross pay is €1,700 and you use the full €700 exemption.')]},
+ {t:'The tax return',Q:[
+  mc('By when must the yearly income tax return be filed?',['30 April','31 January','31 March','30 June'],'For last year’s income the deadline is 30 April.','DECL'),
+  mc('You owe extra income tax. When is it due?',['1 October','30 April','1 July','31 December'],'Extra tax is due by 1 October. Refunds for online filers start in March.','DECL'),
+  tf('Everyone must file a tax return every year.',0,'If tax was withheld correctly and you had nothing else to declare, you do not have to.','DECL'),
+  mc('Which of these do you have to declare?',['Rent your tenant pays you','A flat you inherited','A birthday present','Salary that was taxed correctly'],'Rental income without tax withheld goes on the return. Receiving a gift or an inheritance is not taxed.','DECL'),
+  mc('What is the standard VAT rate?',['24%','20%','22%','9%'],'It has been 24% since 1 July 2025.','RATES'),
+  tf('You pay income tax when you inherit a house.',0,'Receiving it is not taxed. Selling it later can be.','GIFT')]},
+ {t:'Selling and side income',Q:[
+  mc('Is the profit taxed?',['No, it was your own home','Yes, 22%','Yes, but only half','Only if you sell within a year'],'Profit from selling the home you actually lived in until the sale is tax-free.','HOME','You sell the flat you have lived in for four years, at a profit.'),
+  mc('And this one?',['Yes, the profit is taxed at 22%','No, homes are always tax-free','No, if you owned it for over 5 years','Only if the buyer is a company'],'The exemption is for your own home. A rented-out flat does not count.','HOME','You sell a second flat that you always rented out.'),
+  gap('The own-home exemption can be used once every __ years.',1,['2','1','5','10'],'Two sales within two years means the second one is taxed.','HOME'),
+  mc('You inherit a flat, never live there, and sell it. What can you deduct from the price?',['Only costs you paid yourself','Its value on the day of the death','The original owner’s price','Nothing, ever'],'Only your own costs count, so the taxable profit can be large.','GIFT'),
+  gap('Money received on an entrepreneur account is taxed at __%.',1,['20','22','10','33'],'The ettevõtluskonto rate is 20%, up to €40,000 a year. It rises if you are in the second pension pillar.','EMTA27')]}]},
+{id:'acts',s:1,t:'Common crimes',d:'Theft, fraud, assault and more',i:'mask',L:[
+ {t:'Taking things',Q:[
+  match([['vargus','Theft'],['röövimine','Robbery'],['kelmus','Fraud'],['omastamine','Embezzlement']],'All four are about property. The difference is how it is taken.','KarS § 199, 200, 201, 209'),
+  mc('What turns a theft into a robbery?',['Using violence','Doing it at night','Taking over €1,000','Wearing a mask'],'Robbery starts at two years in prison, because a person is attacked as well.','KarS § 200'),
+  gap('Property worth up to €__ counts as “small value”.',1,['200','100','500','1000'],'The limit is twenty minimum day-rates of €10, so €200.','KarS § 44, 218'),
+  mc('What is it?',['Usually a misdemeanour','Always a crime','Only a civil matter','Nothing, if you give it back'],'Small-value theft is a misdemeanour with a fine or detention. Repeating it can turn it into a crime.','KarS § 218','Someone steals €60 of goods from a shop for the first time.'),
+  mc('Which offence is this?',['Embezzlement','Robbery','Fraud','No offence, you had it legally'],'The laptop was entrusted to you. Turning it into your own is embezzlement.','KarS § 201','A friend lends you a laptop and you sell it.'),
+  tf('Buying something you know is stolen is an offence too.',1,'Handling property obtained by an offence is punishable on its own.','KarS § 202')]},
+ {t:'Hurting people',Q:[
+  mc('Is this already physical abuse?',['Yes, causing pain is enough','No, there must be an injury','No, unless a doctor confirms it','Only if it happens twice'],'Harming health or causing pain is enough.','KarS § 121','Someone slaps another person. It hurts but leaves no mark.'),
+  tf('Hitting your partner is treated more mildly than hitting a stranger.',0,'It is the other way round: a close relationship is an aggravating factor, with up to five years in prison.','KarS § 121'),
+  mc('Which one makes physical abuse aggravated?',['An injury lasting at least 4 weeks','The attack happened in a public place','The victim tried to hit back first','Someone else filmed the whole attack'],'So do repeated acts and a close or dependent relationship.','KarS § 121'),
+  mc('Nothing happened in the end. Is it still a crime?',['Yes, if there was reason to fear it','No, words alone are never a crime','No, unless he showed you a weapon','Only if he sent the threat in writing'],'A threat to kill, injure or seriously damage property is a crime when there is reason to fear it will be carried out.','KarS § 120','A neighbour says he will burn your house down, and you have reason to believe him.'),
+  mc('What does the law expect from you?',['To help, if you can do it safely','Nothing, you did not cause it','To risk your life','Only to film it'],'Knowingly leaving someone in a life-threatening state is a crime if you could help without danger. Calling 112 is help.','KarS § 124','You come across an accident and a person who is barely breathing.')]},
+ {t:'Screens, cars and clocks',Q:[
+  mc('Is this an offence?',['Yes, unlawful access to a computer system','No, because you knew the right password','No, unless you delete or change something','Only if you share the emails with others'],'Getting past someone’s protection without permission can bring up to three years.','KarS § 217','You guess your ex’s password and read their email.'),
+  mc('Which offence fits best?',['Unauthorised use of a thing','Robbery, because a car is valuable','Fraud, because nobody was asked','None, since the car came back'],'Taking something for temporary use without permission is an offence of its own.','KarS § 215','Teenagers take a car for a joyride and leave it where they found it.'),
+  gap('Damaging someone’s property is a crime when the damage is over €__.',1,['4000','200','1000','40000'],'“Significant damage” means more than €4,000. Smaller damage can be a misdemeanour.','KarS § 12¹, 203'),
+  match([['First-degree crime','10 years'],['Second-degree crime','5 years'],['Misdemeanour','2 years']],'After this time, the offence can as a rule no longer be punished.','KarS § 81','Match the offence to when it expires'),
+  mc('Which is the usual maximum for a basic theft?',['3 years in prison','1 year in prison','10 years in prison','A fine only'],'Basic theft: a fine or up to three years. Aggravated theft: up to five.','KarS § 199')]}]},
+
+/* ---------- Stage 2: in depth ---------- */
+{id:'stateB',s:2,need:['state'],t:'The state II',d:'Votes, vetoes and courts',i:'col',L:[
+ {t:'Counting votes',Q:[
+  mc('Does it pass?',['Yes, it has a majority of votes cast','No, it needs at least 51 votes','No, it needs a two-thirds majority','Only if the President also agrees'],'An ordinary act needs more votes for than against.','PS § 73','60 members vote on an ordinary act: 31 for, 29 against.'),
+  mc('Same result, but the act is the election act. Now?',['It fails, because it needs 51 votes','It passes, because more voted for it','It goes to a referendum instead','The President makes the final choice'],'Some acts need a majority of all 101 members.','PS § 104','31 for, 29 against.'),
+  gap('To elect the President, the Riigikogu needs two-thirds of its members: __ votes.',1,['68','51','61','75'],'Two-thirds of 101 rounds up to 68.','PS § 79'),
+  mc('The Riigikogu fails to elect a President in three rounds. Who decides?',['An electoral college','The people','The Supreme Court','The Government'],'An electoral college then decides by majority.','PS § 79'),
+  tf('The result of a referendum is only advice to the Riigikogu.',0,'It is binding on state bodies, and the President proclaims the adopted act at once.','PS § 105'),
+  mc('When can a Riigikogu sitting be closed to the public?',['When two-thirds vote for it','Whenever the Speaker wants','Never','When the budget is discussed'],'Sittings are public unless two-thirds decide otherwise.','PS § 72')]},
+ {t:'Who checks the law',Q:[
+  gap('The Chancellor of Justice is appointed for __ years.',1,['7','4','5','10'],'The Riigikogu appoints the Chancellor on the President’s proposal.','PS § 140'),
+  order('The Chancellor finds an unconstitutional rule. What happens?',['The Chancellor proposes a fix','The body has 20 days','Nothing changes','The Chancellor asks the Supreme Court to annul it'],'Politely first, then through the Supreme Court.','PS § 142'),
+  match([['maakohus','County court'],['halduskohus','Administrative court'],['ringkonnakohus','Circuit court, for appeals'],['Riigikohus','Supreme Court']],'County courts handle civil and criminal cases. Administrative courts handle disputes with the state.','PS § 149'),
+  mc('How can a Chancellor of Justice be removed from office early?',['Only by a court judgment','By the Prime Minister','By a simple vote','By the President'],'That protection keeps the Chancellor independent.','PS § 140'),
+  mc('Which test must every limit on a basic right pass?',['It must be necessary in a democratic society','It must be supported by most of the public','It must save the state a lot of money','It must be temporary and end in a year'],'Limits must also follow the Constitution and not distort the right itself.','PS § 11'),
+  tf('You can be tried again for the same act after a final acquittal.',0,'Nobody may be tried or punished twice for the same act.','PS § 23')]}]},
+{id:'workB',s:2,need:['work'],t:'Work II',d:'Pay cuts, leave and dismissal disputes',i:'case',L:[
+ {t:'Money disputes',Q:[
+  gap('In a crisis, an employer can cut pay for up to __ months in any 12.',1,['3','1','6','12'],'Only for unforeseen economic reasons beyond the employer’s control.','TLS § 37'),
+  mc('Is there a floor?',['Yes, the minimum wage','No, any cut is fine','Yes, half your pay','Yes, 90% of your pay'],'Pay can never drop below the minimum wage.','TLS § 37','Your employer lawfully announces a temporary pay cut.'),
+  mc('You refuse to work for less. What can you do?',['Leave with 5 working days’ notice','Accept it, there is no other option','Stop coming to work the same day','Leave with 3 months’ notice only'],'A pay cut gives you a fast exit.','TLS § 37'),
+  match([['Unpaid wages','3 years'],['Other employment rights','4 months'],['Challenging a dismissal','30 days']],'Missing the right clock is the most common way to lose a good case.','TLS § 29, 31, 105','Match the claim to its time limit'),
+  mc('What should each night hour pay?',['€10','€8','€12','€16'],'Night work pays 1.25 times, unless your wage already includes it: €8 × 1.25 = €10.','TLS § 45','You earn €8 an hour and work from 22:00 to 6:00.'),
+  tf('A 17-year-old can validly agree to do overtime.',0,'Overtime agreements with minors are void.','TLS § 44')]},
+ {t:'Leave in detail',Q:[
+  gap('If you split your leave, one part must be at least __ days in a row.',1,['14','7','10','21'],'At least 14 consecutive calendar days, so you really rest.','TLS § 68'),
+  mc('Can your employer cut your leave into single weeks?',['No, splitting needs your agreement','Yes, the employer always decides','Yes, but only in the summer months','Yes, during your first working year'],'Leave is split only by agreement.','TLS § 68'),
+  mc('When does it expire?',['At the end of 2027','At the end of 2026','After 3 years','Never'],'The claim expires one year after the end of the year it was for. Some leaves pause the clock.','TLS § 68','You did not use some of your leave for 2026.'),
+  mc('When must the leave schedule be made known?',['In the first quarter of the year','By 1 June, before the summer','At least a week before the leave','Whenever the employer likes'],'The employer sets it and shares it in the first quarter.','TLS § 69'),
+  gap('To take leave that is not in the schedule, tell your employer __ days ahead.',1,['14','3','7','30'],'Unscheduled leave needs 14 calendar days’ notice.','TLS § 69')]},
+ {t:'Dismissal disputes',Q:[
+  mc('Is the dismissal valid?',['No, it is void','Yes, it is clear enough','Yes, if there was a witness','Only for 30 days'],'Cancellation must be in a form that can be reproduced in writing, or it is void.','TLS § 95','Your boss shouts “you’re fired” across the room and sends nothing.'),
+  gap('On redundancy, the employer pays you __ month’s average wage.',1,['1','2','3','6'],'One month from the employer. The Unemployment Insurance Fund can add more.','TLS § 100'),
+  mc('A court finds the dismissal unlawful and ends the contract. What is the standard compensation?',['3 months’ average wages','1 month’s average wages','6 months’ average wages','12 months’ average wages'],'Three months as a rule. It is 12 for pregnant employees and employee representatives.','TLS § 109'),
+  mc('Who has to prove the real reason?',['The employer','You','The labour inspector','Nobody'],'For parents of children under three, the law presumes a banned reason unless the employer proves otherwise.','TLS § 92','You have a two-year-old and are dismissed.'),
+  mc('When can someone on parental leave be made redundant?',['Only if the company closes or goes bankrupt','Whenever the company’s sales fall for a year','Never, not even if the company shuts down','As soon as six months of leave have passed'],'Ordinary redundancy is not enough. The employer must have been told about the leave.','TLS § 93'),
+  tf('If you miss the 30 days, even an unlawful dismissal stands.',1,'That is why the first step is always to write down the date you got the notice.','TLS § 105')]}]},
+{id:'shopB',s:2,need:['shop'],t:'Shopping II',d:'Proof, guarantees and subscriptions',i:'bag',L:[
+ {t:'Proving a defect',Q:[
+  mc('What changes after the first year?',['You may have to show the defect was there from the start','The seller is no longer responsible for anything at all','You can only turn to the manufacturer for a free repair','Nothing changes until the two years have fully passed'],'The seller is liable for two years, but the presumption in your favour lasts only one.','VÕS § 218','Your phone fails in month 18.'),
+  mc('You told the seller late. When does that not matter?',['When the seller acted with intent or gross negligence','When you were busy or travelling for the whole time','When the item cost less than a hundred euros','When you paid in cash and kept the receipt'],'A seller who knew about the defect cannot hide behind your late notice.','VÕS § 221'),
+  mc('What must a seller do with a smart device after the sale?',['Provide the needed updates','Nothing','Replace it every year','Take it back on request'],'For goods with digital parts, conformity includes updates.','VÕS § 217'),
+  tf('A sales guarantee must be given to a consumer in writing or on a durable medium.',1,'You must get it no later than the goods.','VÕS § 231'),
+  mc('Do the same consumer rules protect you?',['No, the seller is not a trader','Yes, they cover every purchase','Yes, but only for the first 14 days','Yes, if you paid by bank card'],'Consumer rules need a trader on the other side. Between private people the general sales rules apply.','VÕS § 1','You buy a used phone from a private person on a marketplace.')]},
+ {t:'Contracts that stick',Q:[
+  mc('When does your right to withdraw end?',['14 days after the first package','14 days after each new package','On the day you cancel the order','After the first full year'],'The clock starts with the first delivery and does not restart.','TTJA3','You order vitamins by phone and it turns out to be a monthly subscription.'),
+  mc('Can you leave the payment plan too?',['Yes, within 14 days without a reason','No, a credit agreement is always final','Only by paying the full interest first','Only if the goods turn out to be faulty'],'An instalment contract has its own 14-day right of withdrawal.','TTJA2','You bought something at your door on instalments.'),
+  mc('You withdrew on day 13. By when must you send the item back?',['Within 14 days of withdrawing','On the same day you withdraw','Within 2 months of withdrawing','Never, you can simply keep it'],'Send it back without delay, at the latest within 14 days.','TTJA2'),
+  tf('A web shop can write “no returns” in its terms and take the 14-day right away.',0,'The right comes from the law, and it cannot be limited in the shop’s terms.','TTJA1')]}]},
+{id:'rentB',s:2,need:['rent'],t:'Renting II',d:'Penalties, bad faith and extensions',i:'key',L:[
+ {t:'Money clauses',Q:[
+  mc('The lease allows interest on late rent. Is there a cap?',['Yes, three times the statutory rate','No, any agreed rate is valid','Yes, 1% of the rent for each day','Yes, a flat €10 for each month'],'Late-payment interest in a home lease is capped at three times the legal rate.','VÕS § 287¹'),
+  gap('Rent is €650. The most a landlord can ask as a deposit is €__.',1,['1950','650','1300','2600'],'3 × €650 = €1,950.','RENT'),
+  mc('Does it work?',['No, the notice is too short and has no reasons','Yes, an email counts as being in writing','Yes, if you do not reply before Monday','Yes, but only starting from the next month'],'At least 30 days’ notice, in writing, with reasons.','VÕS § 299','Your landlord emails: “Rent goes up €50 from Monday.”'),
+  mc('Can you be asked to pay for normal wear and tear?',['Yes, if you agreed to it in writing','No, such a clause is always void','Yes, landlords can always ask for it','Yes, once you have lived there 3 years'],'The default protects you, but a written clause can change it. Look for it before you sign.','VÕS § 334'),
+  mc('You sign a one-page lease for 3 years, but only by shaking hands. When can it first end?',['One year after you moved in','After the full 3 years','On any day with no notice','After the first 30 days'],'Unwritten leases of over a year become open-ended, with a protected first year.','VÕS § 274')]},
+ {t:'When it ends',Q:[
+  mc('Which of these looks like bad faith?',['Ending the lease after losing a dispute with you','Ending the lease because of months of unpaid rent','Ending the lease because you wrecked the kitchen','Ending it because the landlord urgently needs a home'],'A cancellation within three years after the landlord lost a dispute is presumed to be in bad faith.','VÕS § 327'),
+  gap('If moving out would hit you hard, you can ask for an extension of up to __ years.',1,['3','1','5','10'],'A lease committee or court decides, weighing both sides.','VÕS § 326'),
+  gap('With a fixed-term lease, ask for the extension at least __ days before it ends.',1,['60','14','30','90'],'For open-ended leases it is 30 days from the cancellation notice.','VÕS § 329'),
+  mc('What can sink your request for an extension?',['Unpaid rent','Having a pet','Being a student','Having children'],'Arrears, a serious breach or an equal replacement home all count against you.','VÕS § 328'),
+  tf('If you live with your spouse in the rented home, you need their consent to end the lease.',1,'A court can replace the consent if it is refused without good reason.','VÕS § 325')]}]},
+{id:'roadB',s:2,need:['road'],t:'On the road II',d:'Accidents and the finer rules',i:'sign',L:[
+ {t:'After a crash',Q:[
+  mc('What is the first thing a driver must do after an accident?',['Stop and switch on the hazard lights','Drive on to the nearest garage','Call the insurance company','Take photos from the carriageway'],'Stop as soon as possible without causing more danger.','LS § 169'),
+  mc('What must you do?',['Tell the police if you cannot find the owner','Leave before anyone notices the scratch','Nothing, since it is only a small scratch','Wait a week to see if the owner calls you'],'When the owner is not there and nothing has been agreed in writing, the police must be told.','LS § 169','You scratch a parked car and the owner is nowhere to be found.'),
+  tf('Leaving the scene is punished separately from causing the accident.',1,'It is a misdemeanour of its own and can cost you your licence.','LS § 237'),
+  mc('At which blood level does drink-driving become a crime?',['1.50 mg/g','0.20 mg/g','0.50 mg/g','3.00 mg/g'],'From 1.50 mg/g it is a crime under the Penal Code. Below that it is usually a misdemeanour.','KarS § 424'),
+  mc('Can a driver with 0.60 mg/g count as intoxicated?',['Yes, if they are clearly impaired','No, never below 1.50 mg/g','Yes, always from 0.20 mg/g','Only if there was an accident'],'From 0.50 mg/g, visible impairment is enough.','LS § 69')]},
+ {t:'The finer rules',Q:[
+  mc('How high can a municipality raise the limit in town?',['90 km/h','60 km/h','70 km/h','110 km/h'],'50 km/h is the default. Suitable streets can go up to 90.','LS § 15'),
+  gap('Children under __ may cycle on the pavement.',1,['13','10','16','18'],'Up to two people escorting them may join.','LS § 32'),
+  mc('A delivery robot shares the pavement with you. How fast may it go?',['6 km/h','3 km/h','15 km/h','25 km/h'],'About a brisk walk.','LS § 15'),
+  tf('Only the driver has to wear a seat belt in the city.',0,'Everyone in a seat with a belt must wear it.','LS § 30, 33'),
+  mc('Which phone use is fine while driving?',['Hands-free calls','Holding it on speaker','Reading at a slow speed','Filming the road by hand'],'You may not hold the phone while the car is moving.','LS § 33')]}]},
+{id:'crimeB',s:2,need:['crime','acts'],t:'Crime and fines II',d:'Intent, attempts and how fines are built',i:'scale',L:[
+ {t:'How punishment is built',Q:[
+  gap('A fine for a crime is at least 30 day-rates of €10, so €__.',1,['300','30','100','3000'],'Crimes are fined in day-rates tied to income: 30 to 500 of them, each at least €10.','KarS § 44'),
+  match([['Significant damage','Over €4,000'],['Large damage','Over €40,000'],['Especially large damage','Over €400,000']],'These limits decide how serious many property and business crimes are.','KarS § 12¹','Match the term to the amount'),
+  tf('A company can be punished for a crime.',1,'Fines for legal persons run from €4,000 to €40 million.','KarS § 44'),
+  gap('A minor can be held in detention (arest) for at most __ days.',1,['10','5','15','30'],'For adults the cap is 30 days.','KarS § 48'),
+  match([['kavatsetus','Acting with a purpose'],['otsene tahtlus','Knowing it will happen'],['kaudne tahtlus','Accepting it may happen'],['hooletus','Not noticing what you should have']],'The first three are forms of intent. The last is a form of negligence.','KarS § 16, 18')]},
+ {t:'Attempts and repeats',Q:[
+  mc('Is this punishable even though the theft failed?',['Yes, an attempt is punishable here too','No, because nothing was actually taken','No, small thefts are never punished','Only if you try to run away from the guard'],'Attempted misdemeanours are punishable where the law says so, and petty theft is one of them.','KarS § 25¹, 218','You hide a €40 item, walk past the tills and are stopped at the door.'),
+  mc('Why is the third one treated differently?',['Repeated theft becomes a crime','It is not','The shop asked for it','Three small fines are added up'],'At least three thefts can count as systematic, and that is a crime with up to five years.','KarS § 199','Someone is caught shoplifting for the third time, each time under €200.'),
+  mc('Are careless acts punishable as misdemeanours?',['Yes, both intent and negligence count','No, only intentional acts are punished','Only if you were driving a vehicle','Only if somebody was hurt by the act'],'Crimes need intent unless the code says otherwise. Misdemeanours do not.','KarS § 15'),
+  mc('What if you go too far in self-defence by mistake?',['Only deliberate excess is punished','You are always punished for the excess','You lose the right to defend yourself','You pay a fixed fine to the attacker'],'The code punishes intentionally exceeding the limits.','KarS § 28'),
+  tf('A stricter new law can be applied to something you did last year.',0,'Only milder laws work backwards.','KarS § 5')]}]},
+{id:'firmB',s:2,need:['firm'],t:'Your own company II',d:'Board duties and taking money out',i:'stamp',L:[
+ {t:'If you sit on the board',Q:[
+  mc('What standard must a board member meet?',['The care of a diligent entrepreneur','The care of an ordinary customer','Never making a loss in any year','Doing whatever the accountant says'],'Be loyal, informed and avoid unjustified risks.','ÄS § 187'),
+  mc('Who pays?',['You, personally, to the company','Nobody, because it is an OÜ','The state, from the tax budget','The company’s accountant'],'Limited liability protects owners. A board member who breaches a duty answers for the damage.','ÄS § 187','As a board member you move company money to your own account and the company collapses.'),
+  mc('How can a board member avoid liability?',['By proving they acted with due care','By resigning right after the damage','By owning no shares in the company','By saying they never read the reports'],'Write down why you decided what you did. That is your evidence.','ÄS § 187'),
+  gap('A company’s claim against its board member usually expires after __ years.',1,['5','1','3','10'],'Five years from the breach.','ÄS § 187'),
+  mc('You want your company to borrow money from you. What do you need?',['The shareholders’ consent','A notary’s signature','The consent of your bank','Nothing, since you run it'],'Deals between a company and its own board member need consent, or they can be void.','ÄS § 181')]},
+ {t:'Money out of the company',Q:[
+  mc('How much income tax does the company pay on it this year?',['None until it is paid out','22% of the whole profit','20%, paid in monthly parts','33%, the same as social tax'],'Estonia taxes company profit when it is distributed, not when it is earned.','TAXDIV','Your OÜ makes €10,000 profit and leaves it in the company.'),
+  gap('Your OÜ pays you a €780 dividend. The company pays €__ in tax.',1,['220','172','156','257'],'The rate is 22/78 of the net amount: €780 × 22/78 = €220.','TAXDIV'),
+  match([['Salary','Income tax and social tax'],['Dividend','22/78, no social tax'],['Fringe benefit','Income tax and social tax for the company']],'This difference is why dividends and salaries get mixed up, and why the tax office checks.','TAXDIV','Match the payment to its taxes'),
+  mc('How is it taxed?',['As a fringe benefit','Not at all','As a business cost','As a loan'],'Private costs paid by the company are taxed with income and social tax.','TAXDIV','Your company pays for your family holiday.'),
+  tf('Once the shareholders have decided on a dividend, a shareholder can demand it.',1,'The decision creates a claim against the company.','ÄS § 157')]}]},
+{id:'taxB',s:2,need:['tax'],t:'Taxes II',d:'Deductions and investments',i:'coin',L:[
+ {t:'Deductions',Q:[
+  gap('Training costs and donations together can be deducted up to €__ a year.',1,['1200','500','3200','6000'],'There is one shared cap, and it cannot exceed half of your taxable income.','RELIEF'),
+  mc('Whose training costs can you deduct?',['Your own and your child’s under 26','Those of any friend or neighbour','Only your own, and only until 26','Only those your employer approved'],'Also a grandchild’s or sibling’s under 26. There is no age limit for your own.','RELIEF'),
+  mc('Can you still deduct home loan interest?',['No, not any more','Yes, all of it','Yes, up to €300','Yes, for a first home'],'That relief has ended.','RELIEF'),
+  gap('Third-pillar payments are deductible up to __% of taxable income and €__ a year.',2,['15','6000','20','1200'],'You get back the income tax on what you paid in.','RELIEF'),
+  mc('What can spouses still transfer to each other on the return?',['Unused training costs','Unused basic exemption','Unused donations','Everything'],'Sharing the basic exemption with a spouse is no longer possible.','RELIEF')]},
+ {t:'Investments',Q:[
+  mc('How is the €400 taxed?',['22%, so €88','Not at all','33%, so €132','10%, so €40'],'Gains from selling shares are ordinary taxable income.','INV','You sell listed shares with a €400 gain, outside an investment account.'),
+  tf('A loss from selling shares can be set against later gains.',1,'Unused losses carry forward to coming years.','INV'),
+  mc('Do you pay income tax again on a dividend from an Estonian company?',['No, the company already paid','Yes, another 22% on top','Yes, 7% on every dividend','Only on dividends over €700'],'The company pays the tax when it distributes profit.','INV'),
+  mc('You lose money on crypto bought from an unlicensed platform. What about the loss?',['It does not count','It is fully deductible','Half of it counts','It counts next year'],'Gains are taxed, but losses count only for crypto from licensed providers or the issuer.','INV'),
+  mc('What does an investment account let you do?',['Put off the tax until you take out more than you put in','Avoid the tax for ever, however much you take out','Pay a lower rate of 10% on all your investment gains','Keep your gains secret from the tax office for good'],'Tax arises when withdrawals exceed your deposits.','INV')]}]},
+
+/* ---------- Stage 3: smart moves ---------- */
+{id:'smartT',s:3,need:['tax','firm'],t:'Legal tax moves',d:'Paying less, without crossing the line',i:'bulb',L:[
+ {t:'As a private person',Q:[
+  tf('You are obliged to pick the option with the highest tax.',0,'The Supreme Court has said so directly: you may arrange things so that you pay less, as long as the form matches reality.','RK'),
+  mc('How much comes back on the tax return?',['€792','€3,600','€220','€1,320'],'15% of €24,000 is €3,600, and 22% of that is €792.','RELIEF','Your taxable income is €24,000. You put the maximum 15% into the third pillar.'),
+  mc('How much tax is due now?',['Nothing','€880','€660','€220'],'You have taken out less than you put in, so no tax arises yet.','INV','You put €5,000 into an investment account. It grows to €8,000 and you take out €4,000.'),
+  gap('Later you have taken out €6,000 in total. Tax is due on €__.',1,['1000','6000','3000','5000'],'€6,000 − €5,000 deposited = €1,000. The tax on it is €220.','INV'),
+  mc('You already own shares in an ordinary account. Can you move them into an investment account?',['No, buy with money that is already in it','Yes, you can move them in at any time','Yes, but only once in a calendar year','Yes, as long as the shares have gained'],'Open the account first, then invest. This is the most common mistake.','INV'),
+  mc('Which plan really gets the own-home exemption?',['Living in the flat until you sell it','Registering your address there for a week','Selling two homes in one year','Renting it out and saying you lived there'],'What counts is where you really lived. Bills and neighbours can prove it, or disprove it.','HOME')]},
+ {t:'With a company',Q:[
+  mc('Why do many owners leave profit in the company and invest it from there?',['Tax is due only when it is paid out','Companies never pay any income tax','The tax office cannot see the money','Investments are always free of VAT'],'The untaxed part keeps working for you. Tax comes when you take the money out.','TAXDIV'),
+  gap('An employer can cover health and sports costs tax-free up to €__ per employee a year.',1,['400','100','600','1200'],'It must be offered to all employees. Gym, massage, dentist and health insurance can count.','SPORT'),
+  mc('How much can it pay you tax-free?',['€550','€600','€300','€1,200'],'€0.50 per km, but no more than €550 a month, and you need a driving log.','CAR','You drive 1,200 km for your company in your own car this month.'),
+  mc('When does an entrepreneur account usually beat an OÜ?',['Small services with hardly any costs','A shop that buys in lots of goods','Work that earns €100,000 a year','A start-up that is seeking investors'],'You pay a flat 20% on money received and cannot deduct costs. It stops at €40,000 a year.','EMTA27'),
+  mc('You are the owner and also work full time in your OÜ. What is the safe way?',['A fair salary for the work, dividends for the profit','Dividends every month in place of any salary at all','A loan from the company that you never pay back','Cash from the till with no record in the books'],'Dividends are for owning. Work should be paid as work.','RK')]},
+ {t:'Where the line is',Q:[
+  match([['maksude optimeerimine','Legal tax planning'],['maksudest kõrvalehoidumine','Tax evasion'],['näilik tehing','Sham transaction'],['majanduslik sisu','Economic substance']],'The whole field turns on the last one: what really happened?','ATAD'),
+  mc('What will the tax office say?',['It is really a salary','It is a clever and legal trick','It is a gift','It is a hobby'],'If the form does not match the substance, tax follows the substance.','RK','A company fires its worker. The next day he does the same job, same hours and same boss, but invoices through his own OÜ.'),
+  mc('Which question best tests a scheme?',['Would you do it if it saved no tax?','Did you write it down on paper first?','Does somebody you know do it as well?','Did you find the idea on the internet?'],'An advantage is not allowed if, looking at everything, the deal would not have been set up without it.','ATAD'),
+  tf('A scheme is safe as long as saving tax is not its only purpose.',0,'For companies it is enough that a tax advantage is one of the main purposes.','ATAD'),
+  mc('What protects you best if the tax office asks?',['Records that show the real business reason','A verbal promise from your accountant','Deleting the emails about the deal in time','Using a company in some other country'],'Contracts, logs and minutes from the time of the deal are worth more than explanations afterwards.','ATAD')]}]},
+{id:'smartL',s:3,need:['work','rent','shop','office'],t:'Use the rules',d:'Details that win everyday disputes',i:'bulb',L:[
+ {t:'Home and shopping',Q:[
+  mc('What do you check first?',['Whether it says how and when to contest it','Whether it is polite and properly worded','Whether it came by post or was left at the door','Whether the landlord signed it in blue ink'],'Without that information, a landlord’s cancellation is void.','VÕS § 325','You get a letter ending your lease.'),
+  mc('What is your strongest argument?',['The defect is presumed to have been there from the start','You have been a loyal customer for a very long time','The headphones were expensive and well reviewed','Your friend’s pair broke in exactly the same way'],'In the first year the seller has to prove otherwise.','VÕS § 218','The shop says you broke the headphones yourself. You bought them eight months ago.'),
+  mc('The 14 days have passed. What might still save you?',['The seller never told you about the right','You never opened the box or used the item','You paid by card and not in cash','The item was meant as a gift for someone'],'Then the right may last up to 12 months.','TTJA2','You want to cancel a doorstep purchase two months later.'),
+  mc('Your landlord claims a €100 penalty for late rent. What do you answer?',['Penalties for unpaid money are void in home leases','You will pay half of it as a compromise','Penalties are valid only if a notary confirms them','Penalties can be charged only once the lease ends'],'Pay the rent and any agreed interest, but not the penalty.','VÕS § 287'),
+  mc('How should you report a defect?',['By email, within two months','By phone, some day','By posting a review','By returning it without a word'],'Writing gives you proof of what you said and when.','VÕS § 220')]},
+ {t:'Work and officials',Q:[
+  order('An office decides against you. What is a smart order of steps?',['Note the date you got it','Request the documents behind it','File your challenge within 30 days','Go to court if it is rejected'],'A document request takes up to five working days, so it fits inside the 30 days.','CHAL'),
+  mc('Your employer lawfully cuts your pay. Which hidden door opens?',['You can leave with 5 working days’ notice','You can choose to work half days instead','You can take the difference as extra leave','You can refuse to work until it is restored'],'Normally you would need 30 days.','TLS § 37'),
+  mc('Why does it help to ask “please confirm in writing”?',['Many steps are void without a written form','Officials may only answer polite letters','It pauses every legal deadline for a month','The police need a written copy of everything'],'Dismissals, lease cancellations and rent increases all depend on form.','TLS § 95'),
+  mc('Which claim should you file first?',['The dismissal, you have 30 days','The unpaid wages, you have 3 years','Either, the time is the same','Neither, wait for an apology'],'Sort claims by the shortest deadline.','TLS § 29, 105','You were dismissed unlawfully and are also owed wages.'),
+  mc('Officials do not answer your question for weeks. What do you quote?',['The 30-day limit for explanations','The Penal Code','Your taxes','The Constitution’s first line'],'And for existing documents, the limit is five working days.','MSVS § 6')]},
+ {t:'Tricks used on you',Q:[
+  mc('Is that true?',['Probably not, paid work is presumed to be employment','Yes, the title on the paper decides what it is','Yes, because you signed it of your own free will','Yes, but only during your first year of work'],'What counts is how you work: under someone’s direction and for pay. The label does not decide.','TLS § 1','You work fixed hours under a boss, but the paper says “service contract”, so you get no leave.'),
+  mc('Your new boss offers an unpaid “trial week”. What does the law say?',['Work normally done for pay is presumed to be paid','Trial weeks may be unpaid if both sides agree','Unpaid trials are fine for students under 26','It may be unpaid if you turn out not to fit'],'There is already a tool for trying someone out: the paid probation period.','TLS § 1, 10¹'),
+  mc('A shop says: “Our six-month guarantee has ended.” What do you say?',['The legal two years still run','Fair enough','I want the manager’s guarantee','I will pay for repairs'],'A guarantee is an extra. It never shortens the seller’s legal liability.','VÕS § 218, 230'),
+  mc('What should you check before giving credit?',['Its annual reports in the business register','The reviews and photos on its own website','The number of followers it has online','Whether its email address looks serious'],'An OÜ can be founded with one cent. The register shows if it files reports.','AR','An unknown OÜ orders €5,000 of goods from you and promises to pay later.'),
+  mc('A lease has a clause making you pay for all wear and tear. When does it bind you?',['When you agreed to it in writing','Never, such clauses are always void','Always, even if it was only spoken','Only once you have lived there a year'],'This one is legal, so the time to argue is before you sign.','VÕS § 334')]}]}
 ];
 const QS={},LS={};
 U.forEach(u=>u.L.forEach((l,i)=>{l.id=u.id+(i+1);l.u=u;l.i=i;LS[l.id]=l;l.Q.forEach((q,j)=>{q.id=l.id+'-'+j;QS[q.id]=q})}));
@@ -358,7 +580,7 @@ const mascot=m=>{const S='M68 34C66 16 34 14 34 34 34 54 74 56 74 78 74 90 64 96
  <path d="M28 14Q30-4 52-4 74-4 75 14z" fill="#fff"/><path d="M27 12h49v7H27z" fill="#101a45"/><path d="M27 14.500h49v2H27z" fill="#ffc53d"/><path d="M26 19q-14 1-13 7 14 1 26-5z" fill="#101a45"/>
  <circle cx="42" cy="34" r="9" fill="#fff"/><circle cx="62" cy="34" r="9" fill="#fff"/><circle cx="43" cy="${m=='no'?37:34}" r="4.200" fill="#101a45"/><circle cx="61" cy="${m=='no'?37:34}" r="4.200" fill="#101a45"/>
  ${m=='no'?'<path d="M46 53q6-6 12 0" fill="none" stroke="#5a1204" stroke-width="3.500" stroke-linecap="round"/>':'<path d="M43 48q9 13 18 1z" fill="#5a1204"/>'}</svg>`};
-const IC={col:'<path d="M4 14 20 4l16 10z"/><path d="M7 17h5v14H7zM17.500 17h5v14h-5zM28 17h5v14h-5zM4 33h32v4H4z"/>',case:'<path d="M14 11V6h12v5h9a2 2 0 0 1 2 2v8H3v-8a2 2 0 0 1 2-2zm3 0h6V9h-6zM3 23h14v4h6v-4h14v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill-rule="evenodd"/>',bag:'<path d="M6 13h28l2 23H4zM12 13a8 8 0 0 1 16 0h-3.500a4.500 4.500 0 0 0-9 0z"/>',key:'<path d="M13 9a11 11 0 1 0 10 15h5v5h5v-5h4v-6H23A11 11 0 0 0 13 9zm0 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill-rule="evenodd"/>',sign:'<path d="M20 3 38 35H2zM18 14v11h4V14zm0 13v4h4v-4z" fill-rule="evenodd"/>',scale:'<path d="M18.500 4h3v4h12v3h-1l5 13a7 6 0 0 1-13 0l5-13h-8v21h7v4h-17v-4h7V11h-8l5 13a7 6 0 0 1-13 0l5-13h-1V8h12z"/>',stamp:'<path d="M14 9a6 6 0 1 1 12 0c0 5-3 7-3 12h10v8H7v-8h10c0-5-3-7-3-12zM5 32h30v4H5z"/>',tick:'<path d="M5 21l6-6 6 6L30 8l6 6-19 19z"/>',lock:'<path d="M9 17v-4a11 11 0 0 1 22 0v4h3v20H6V17zm5 0h12v-4a6 6 0 0 0-12 0z" fill-rule="evenodd"/>'};
+const IC={col:'<path d="M4 14 20 4l16 10z"/><path d="M7 17h5v14H7zM17.500 17h5v14h-5zM28 17h5v14h-5zM4 33h32v4H4z"/>',case:'<path d="M14 11V6h12v5h9a2 2 0 0 1 2 2v8H3v-8a2 2 0 0 1 2-2zm3 0h6V9h-6zM3 23h14v4h6v-4h14v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill-rule="evenodd"/>',bag:'<path d="M6 13h28l2 23H4zM12 13a8 8 0 0 1 16 0h-3.500a4.500 4.500 0 0 0-9 0z"/>',key:'<path d="M13 9a11 11 0 1 0 10 15h5v5h5v-5h4v-6H23A11 11 0 0 0 13 9zm0 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill-rule="evenodd"/>',sign:'<path d="M20 3 38 35H2zM18 14v11h4V14zm0 13v4h4v-4z" fill-rule="evenodd"/>',scale:'<path d="M18.500 4h3v4h12v3h-1l5 13a7 6 0 0 1-13 0l5-13h-8v21h7v4h-17v-4h7V11h-8l5 13a7 6 0 0 1-13 0l5-13h-1V8h12z"/>',stamp:'<path d="M14 9a6 6 0 1 1 12 0c0 5-3 7-3 12h10v8H7v-8h10c0-5-3-7-3-12zM5 32h30v4H5z"/>',desk:'<path d="M6 4h20l8 8v24H6zM24 6v8h8M11 18h18v3H11zM11 24h18v3H11zM11 30h11v3H11z" fill-rule="evenodd"/>',coin:'<path d="M20 3a17 17 0 1 0 0 34 17 17 0 0 0 0-34zm8 11h-9a4.500 4.500 0 0 0-4 4h11v4H15a4.500 4.500 0 0 0 4 4h9v4h-9a9 9 0 0 1-9-8H7v-4h3a9 9 0 0 1 9-8h9z" fill-rule="evenodd"/>',mask:'<path d="M3 12q17-6 34 0 1 16-9 16-5 0-8-6-3 6-8 6-10 0-9-16zm7 5q4 5 8 1-4-4-8-1zm20 0q-4 5-8 1 4-4 8-1z" fill-rule="evenodd"/>',bulb:'<path d="M20 3a12 12 0 0 1 7 21.500V29H13v-4.500A12 12 0 0 1 20 3zM13 31h14v3H13zM16 35.500h8V38h-8z"/>',tick:'<path d="M5 21l6-6 6 6L30 8l6 6-19 19z"/>',lock:'<path d="M9 17v-4a11 11 0 0 1 22 0v4h3v20H6V17zm5 0h12v-4a6 6 0 0 0-12 0z" fill-rule="evenodd"/>'};
 const icon=(n,f)=>`<svg viewBox="0 0 40 40" fill="${f}" aria-hidden="true">${IC[n]}</svg>`;
 {let r='',c='';for(let i=0;i<64;i++){const x=i*19+(i*37%11),y=452-(i*53%46);r+=`<path d="M${x} ${y+30}Q${x-3} ${y-20} ${x+5} ${y-52}" fill="none"/><ellipse cx="${x+7}" cy="${y-62}" rx="4.500" ry="13" transform="rotate(12 ${x+7} ${y-62})" stroke="none"/>`}
 for(let i=0;i<13;i++){const x=40+i*94+(i*41%30),y=424-(i*29%26);c+=`<g transform="translate(${x} ${y})"><path d="M0 0v44" stroke="#2f6b3a" stroke-width="3"/>${[0,51,103,154,206,257,309].map(a=>`<path d="M0 0-6-17 0-13 6-17z" fill="#2b46d6" transform="rotate(${a})"/>`).join('')}<circle r="4.500" fill="#141c66"/></g>`}
@@ -387,8 +609,10 @@ const save=()=>{local();sync()};
 
 /* ---------- Home ---------- */
 const nextOf=u=>u.L.find(l=>!P.done[l.id]);
-const nextLesson=()=>{const started=U.find(u=>nextOf(u)&&u.L.some(l=>P.done[l.id]));const u=started||U.find(nextOf);return u?nextOf(u):null};
-const X=[50,30,66];
+const nextLesson=()=>{for(const g of[1,2,3]){const c=U.filter(u=>u.s===g&&nextOf(u)&&isOpen(u)),u=c.find(u=>u.L.some(l=>P.done[l.id]))||c[0];if(u)return nextOf(u)}return null};
+const X=[50,30,66],STG=[['Basics','Start here. Pick any topic, in any order.'],['In depth','Each chapter opens when you finish its part I.'],['Smart moves','How people use the rules to their advantage, what is legal, and where the line is.']];
+const unit=id=>U.find(u=>u.id===id),full=u=>u.L.every(l=>P.done[l.id]),isOpen=u=>(u.need||[]).every(id=>full(unit(id)));
+let stage=0;
 function home(){
  const t=P.days[day()]||0,st=streak(),n=nextLesson(),ms=missed(),any=total()>0;
  $('streak').textContent=st;$('xp').textContent=total();
@@ -396,9 +620,11 @@ function home(){
  $('hint').textContent=!any?'Short lessons on Estonian law, each one checked against the actual act.':st&&!t?`Do one lesson today to keep your ${st}-day streak.`:n?`Next up: ${n.u.t}, “${n.t}”.`:'You finished every lesson. Keep the rules fresh with practice.';
  $('go').textContent=S&&S.paused?'Resume lesson':!any?'Start first lesson':n?'Continue':'Practice';
  $('mc').hidden=!ms.length;$('mc').textContent=ms.length;
- $('units').innerHTML=U.map(u=>{const nx=nextOf(u),H=u.L.length*138,pts=u.L.map((l,i)=>[X[i],i*138+48]);
+ const sg=stage||(n?n.u.s:3);
+ $('stages').innerHTML=STG.map((g,i)=>{const q=U.filter(u=>u.s===i+1).flatMap(u=>u.L);return `<button data-g="${i+1}" aria-pressed="${sg===i+1}">${g[0]}<small>${q.filter(l=>P.done[l.id]).length} of ${q.length}</small></button>`}).join('');$('stn').textContent=STG[sg-1][1];
+ $('units').innerHTML=U.filter(u=>u.s===sg).map(u=>{const op=isOpen(u),nx=op?nextOf(u):null,H=u.L.length*138,pts=u.L.map((l,i)=>[X[i],i*138+48]);
   let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],m=(a[1]+b[1])/2;d+=`C${a[0]} ${m} ${b[0]} ${m} ${b}`}
-  return `<section class="unit"><div class="uh">${icon(u.i,'#ffc53d')}<div><h2>${u.t}</h2><p>${u.d}</p></div></div><div class="path"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--road)" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${u.L.map((l,i)=>{const dn=P.done[l.id],cur=l===nx,lock=!dn&&!cur;
+  return `<section class="unit"><div class="uh">${icon(u.i,'#ffc53d')}<div><h2>${u.t}</h2><p>${op?u.d:'Opens after '+u.need.filter(i=>!full(unit(i))).map(i=>'“'+unit(i).t+'”').join(' and ')}</p></div></div><div class="path"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--road)" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${u.L.map((l,i)=>{const dn=P.done[l.id],cur=l===nx,lock=!dn&&!cur;
    return `<div class="stop"><button class="node ${dn?'done':cur?'next':''}" style="left:${X[i]}%" data-l="${l.id}" ${lock?'disabled':''}><span>${dn?icon('tick','#101a45'):lock?icon('lock','#8ea3f3'):icon(u.i,'#fff')}</span>${l.t}${lock?'<b class="sr">, locked until the lesson before it is done</b>':dn?'<b class="sr">, done</b>':''}</button></div>`}).join('')}</div></section>`}).join('');
  $('pt').textContent=ms.length?`${ms.length} question${ms.length>1?'s':''} you got wrong. Answer each one right to clear it.`:any?'No open mistakes. Mix questions from the lessons you have finished.':'Finish a lesson first. Anything you get wrong will wait for you here.';
  $('pm').innerHTML=mascot(ms.length?'no':'hi');$('pgo').textContent=ms.length?'Review mistakes':'Mixed practice';$('pgo').disabled=!ms.length&&!Object.keys(P.done).length;
@@ -417,7 +643,7 @@ function mePage(){const n=me().n,k=Object.keys(P.done).filter(x=>LS[x]).length,s
  $('people').hidden=HOSTED;$('bp').textContent=HOSTED?'Progress here is saved to your Claude account. Copy a backup to move it to the app on your phone.':'Progress is saved on this device only. Copy a backup now and then, or use it to move to a new phone.';
  if(HOSTED)return;$('renn').placeholder=n||'Your name';
  $('pl').innerHTML=who.list.map(x=>{const p=x.id===who.cur?P:clean(get(keyOf(x.id)));return `<div class="who"><button data-p="${esc(x.id)}" aria-pressed="${x.id===who.cur}"><span class="av">${esc((x.n||'?').charAt(0).toUpperCase())}</span><span>${esc(x.n||'No name yet')}<small>${streak(p)}-day streak, ${total(p)} XP</small></span></button>${who.list.length>1&&x.id!==who.cur?`<button class="sub" data-del="${esc(x.id)}">${arm===x.id?'Delete for good?':'Remove'}</button>`:''}</div>`}).join('')}
-const switchTo=id=>{if(id!==who.cur){local();who.cur=id;S=null;P=clean(get(keyOf(id)))}put(KEY2,who);arm='';home()};
+const switchTo=id=>{if(id!==who.cur){stage=0;local();who.cur=id;S=null;P=clean(get(keyOf(id)))}put(KEY2,who);arm='';home()};
 const VIEWS=['learn','practice','rules','me'];
 function show(v){view=VIEWS.includes(v)?v:'learn';for(const s of VIEWS)$(s).hidden=s!==view;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 
@@ -446,9 +672,10 @@ function grade(){const c=S.c,q=QS[c.id],p=c.pick;c.ok=q.k=='mc'?p[0]===0:q.k=='t
  if(c.ok){S.right++;if(fresh)S.first++;if(P.miss[c.id]&&P.miss[c.id].o&&(fresh))P.miss[c.id]={o:0,t:Date.now()}}else P.miss[c.id]={o:1,t:Date.now()};
  local();draw()}
 function next(){const c=S.c;S.queue.shift();if(!c.ok)S.queue.push(c.id);if(S.queue.length)return deal();finish()}
-function finish(){const n=S.ids.length,x=(S.lesson?10:5)+S.first,l=S.lesson,d=day();P.days[d]=(P.days[d]||0)+x;if(l)P.done[l]=Math.max(P.done[l]||0,Math.round(S.first/n*100)||1);
+function finish(){const was=U.filter(isOpen),n=S.ids.length,x=(S.lesson?10:5)+S.first,l=S.lesson,d=day();P.days[d]=(P.days[d]||0)+x;if(l)P.done[l]=Math.max(P.done[l]||0,Math.round(S.first/n*100)||1);
  const u=l&&LS[l].u,whole=u&&!nextOf(u);S=null;save();home();$('play').hidden=true;$('home').inert=true;$('end').hidden=false;$('em').innerHTML=mascot('yes');
- $('eh').textContent=whole?'Unit finished!':l?'Lesson done!':'Nice practice!';$('ep').textContent=l?`${LS[l].t} is in your rulebook.`:'Those rules should stick a little better now.';
+ $('eh').textContent=whole?'Unit finished!':l?'Lesson done!':'Nice practice!';const now=U.filter(u=>isOpen(u)&&!was.includes(u)).map(u=>u.t);if(l&&(now.length||whole))stage=0;
+ $('ep').textContent=now.length?`You opened ${now.join(' and ')}.`:l?`${LS[l].t} is in your rulebook.`:'Those rules should stick a little better now.';
  $('es').innerHTML=[['+'+x,'XP'],[Math.round(finish.f/n*100)+'%','first try'],[streak(),'day streak']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');$('ec').focus()}
 function close(){S&&(S.paused=1);$('play').hidden=true;$('home').inert=false;lock(0);home()}
 const mainBtn=()=>{if(!S||$('check').disabled)return;if(S.c.done){finish.f=S.first;next()}else grade()};
@@ -464,6 +691,7 @@ $('ec').onclick=()=>{$('end').hidden=true;$('home').inert=false;lock(0);home()};
 addEventListener('keydown',e=>{if($('play').hidden||!S)return;if(e.key=='Escape')return close();
  if(e.key=='Enter'&&!$('check').disabled&&!e.target.closest('a')&&e.target!==$('x')&&e.target!==$('check')){e.preventDefault();mainBtn()}
  if(/^[1-9]$/.test(e.key)&&!S.c.done){const b=$('q').querySelectorAll('.opts .o,.tiles .o')[e.key-1];b&&b.click()}});
+$('stages').onclick=e=>{const b=e.target.closest('button');if(b){stage=+b.dataset.g;home();const f=$('stages').querySelector('[aria-pressed=true]');f&&f.focus({preventScroll:true})}};
 $('units').onclick=e=>{const b=e.target.closest('[data-l]');if(b)begin(mix(LS[b.dataset.l].Q.map(q=>q.id)),b.dataset.l)};
 const practice=()=>{let ids=missed();if(!ids.length)ids=mix(Object.keys(P.done).filter(k=>LS[k]).flatMap(k=>LS[k].Q.map(q=>q.id)));if(ids.length)begin(mix(ids).slice(0,8),null)};
 $('go').onclick=()=>{if(S&&S.paused)return openPlay();const n=nextLesson();n?begin(mix(n.Q.map(q=>q.id)),n.id):practice()};

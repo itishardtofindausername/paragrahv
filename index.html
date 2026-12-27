@@ -134,6 +134,22 @@ claude-header b{font-size:22px;font-weight:800;margin-right:auto}
 #wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px;text-align:center;font-size:14px;font-weight:600;color:var(--soft)}
 #wk i{display:grid;place-items:center;height:42px;margin-top:4px;border-radius:12px;background:var(--panel);font-style:normal;color:var(--ink)}
 #wk i.on{background:var(--rye);color:#101a45}#wk i.now{outline:2px solid var(--blue)}
+#wk i.ice{background:#cfe0ff;color:#2141bd}#wk svg{width:20px;height:20px}
+#fz{display:flex;gap:12px;align-items:center;margin-top:16px}#fz svg{flex:none;width:30px;height:30px;color:var(--blue)}#fz b{color:var(--ink)}
+#me h2 small{font-size:16px;font-weight:600;color:var(--soft);margin-left:4px}
+#bl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px 28px}
+#bl li{display:flex;gap:14px}#bl li>div{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+#bl b{font-size:18px;line-height:1.2}#bl small{font-size:14px;font-weight:600;color:var(--soft)}#bl p{grid-column:1/-1;font-size:16px;line-height:1.3}
+#bl i{height:10px;border-radius:9px;background:var(--panel);overflow:hidden}#bl i i{display:block;height:100%;background:var(--blue)}
+.md{flex:none;display:grid;place-items:center;width:58px;height:62px;background:var(--panel);clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%)}
+.md.on{background:#cfd9ff}.md.max,.new .md{background:var(--rye)}.md svg{width:28px;height:28px}
+#hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin-top:14px}
+#hl button{display:flex;flex-direction:column;align-items:center;padding:10px 8px 12px;border:2px solid var(--line);border-radius:16px;text-align:center;line-height:1.2}
+#hl button[aria-pressed=true]{border-color:var(--blue);background:var(--panel)}#hl button:disabled{cursor:default;border-style:dashed}
+#hl span{width:100px;margin-bottom:8px;padding:0 8px;border-radius:14px;background:#2c50dc;overflow:hidden}#hl .dim{opacity:.35;filter:grayscale(1)}#hl small{margin-top:3px;font-size:14px;color:var(--soft)}
+.new{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:12px;text-align:left}.new li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:var(--map2);animation:pop .4s both}
+.new li:nth-child(2){animation-delay:.12s}.new li:nth-child(3){animation-delay:.24s}.new li:nth-child(n+4){animation-delay:.36s}
+.new b{display:block;font-size:19px;line-height:1.2}.new .hh{flex:none;width:58px}@keyframes pop{from{opacity:0;transform:translateY(14px)}}
 #me h2{font-size:23px;margin:34px 0 6px}#me p{color:var(--soft)}
 .who{display:flex;align-items:center;gap:12px;margin-top:10px}
 .who>button:first-child{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:16px;font-weight:700;overflow-wrap:anywhere}
@@ -149,6 +165,9 @@ claude-header b{font-size:22px;font-weight:800;margin-right:auto}
 #hi input{width:100%;margin:20px 0 14px;padding:14px;font:inherit;font-size:18px;text-align:center;border:0;border-radius:16px;background:#fff;color:#101a45}
 </style>
 <section id="me" class="page" hidden><div class="in"><h1 id="mn"></h1><p id="mp"></p><div id="ms"></div><div id="wk" role="group" data-al="Viimased seitse päeva" aria-label="Last seven days"></div>
+<div id="fz"></div>
+<h2><span data-et="Märgid">Badges</span> <small id="bc2"></small></h2><ul id="bl"></ul>
+<h2 data-et="Mütsid">Hats</h2><p data-et="Teeni juurde ja vali, mida § kannab.">Earn more and choose what § wears.</p><div id="hl"></div>
 <h2 data-et="Keel">Language</h2><div class="lang wide" role="group" aria-label="Language / Keel"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="et" lang="et">Eesti keel</button></div>
 <div id="people"><h2 data-et="Selle seadme kasutajad">People on this device</h2><p data-et="Igaühel on oma seeria, XP, tunnid ja vead. Kui teil on kummalgi oma telefon, on teil ka oma rakendus. See siin on ühe telefoni jagamiseks.">Everyone has their own streak, XP, lessons and mistakes. On your own phones you each have your own app, so this is for sharing one.</p><div id="pl"></div>
 <form class="form" id="addf"><input id="addn" maxlength="24" data-ph="Nimi" placeholder="Name" data-al="Uue kasutaja nimi" aria-label="Name of the new person" autocomplete="off"><button class="sub" data-et="Lisa kasutaja">Add person</button></form>
@@ -209,7 +228,7 @@ nav em{font-style:normal;background:var(--red);color:#fff;border-radius:99px;pad
 .stats b{display:block;font-size:40px;line-height:1.1;color:var(--rye)}
 </style>
 <div id="play" hidden><div class="top"><button id="x" data-al="Sulge tund" aria-label="Close lesson">×</button><i><i id="pb" style="width:0"></i></i><div class="lang" role="group" aria-label="Language / Keel"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="et" lang="et" aria-label="Eesti keel">ET</button></div></div><div id="body"><div id="q"></div></div><div id="foot"><div><div id="fb" aria-live="polite" hidden></div><button class="big" id="check" disabled>Check</button></div></div></div>
-<div id="end" hidden><div><div class="mm" id="em"></div><h1 id="eh"></h1><p id="ep"></p><div class="stats" id="es"></div><button class="big" id="ec" data-et="Jätka">Continue</button></div></div>
+<div id="end" hidden><div><div class="mm" id="em"></div><h1 id="eh"></h1><p id="ep"></p><div class="stats" id="es"></div><div id="en" aria-live="polite"></div><button class="big" id="ec" data-et="Jätka">Continue</button></div></div>
 
 <div id="hi" hidden><form id="hif"><div class="lang" role="group" aria-label="Language / Keel"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="et" lang="et" aria-label="Eesti keel">ET</button></div><div class="mm" id="him"></div><h1 data-et="Tere! Kes õpib?">Tere! Who’s learning?</h1><p data-et="Sinu seeria ja edenemine salvestatakse selle nime alla.">Your streak and progress are saved under this name.</p><input id="hin" maxlength="24" data-ph="Sinu nimi" placeholder="Your name" data-al="Sinu nimi" aria-label="Your name" autocomplete="given-name"><button class="big" data-et="Hakka õppima">Start learning</button></form></div>
 
@@ -1126,13 +1145,22 @@ const words=()=>{document.documentElement.lang=lang;
  document.querySelectorAll('[data-et]').forEach(e=>{if(e._en==null)e._en=e.textContent;e.textContent=L(e._en,e.dataset.et)});
  for(const [d,a] of [['ph','placeholder'],['al','aria-label'],['tt','title']])document.querySelectorAll('[data-'+d+']').forEach(e=>{const k='_'+d;if(e[k]==null)e[k]=e.getAttribute(a);e.setAttribute(a,L(e[k],e.dataset[d]))});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))};
-const mascot=m=>{const S='M68 34C66 16 34 14 34 34 34 54 74 56 74 78 74 90 64 96 56 96M32 114C34 132 66 134 66 114 66 94 26 92 26 70 26 58 36 52 44 52';
+const HATART={
+ cap:'<path d="M28 14Q30-4 52-4 74-4 75 14z" fill="#fff"/><path d="M27 12h49v7H27z" fill="#101a45"/><path d="M27 14.500h49v2H27z" fill="#ffc53d"/><path d="M26 19q-14 1-13 7 14 1 26-5z" fill="#101a45"/>',
+ hard:'<path d="M27 17Q27-6 51-6 75-6 75 17z" fill="#ffc53d"/><path d="M45-8h12v25H45z" fill="#e39a10"/><path d="M18 15h66q4 0 4 4 0 3-4 3H18q-4 0-4-3 0-4 4-4z" fill="#ffc53d"/><path d="M17 20h68v2H17z" fill="#c98a0e"/>',
+ police:'<path d="M20 4Q24-10 51-10 78-10 82 4L74 13H28z" fill="#17257a"/><path d="M28 11h46v8H28z" fill="#0c1230"/><path d="M27 19q24-7 48 0 3 7-6 6-18-5-36 0-9 1-6-6z" fill="#0c1230"/><path d="M51-6l7 3v5q0 5-7 8-7-3-7-8v-5z" fill="#ffc53d"/>',
+ top:'<path d="M32 13V-20q19-5 38 0V13z" fill="#0c1230"/><path d="M32 3h38v9H32z" fill="#f4502f"/><path d="M18 12h66q5 0 5 4t-5 4H18q-5 0-5-4t5-4z" fill="#0c1230"/><path d="M37-15v14" stroke="#4a5588" stroke-width="3" stroke-linecap="round"/>',
+ winter:'<circle cx="51" cy="-10" r="8" fill="#fff"/><path d="M26 16Q25-6 51-6 77-6 76 16z" fill="#2c50dc"/><path d="M30 8l7-7 7 7 7-7 7 7 7-7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M26 11h50q4 0 4 5t-4 5H26q-4 0-4-5t4-5z" fill="#fff"/>',
+ goggles:'<path d="M21 28h60v9H21z" fill="#4a5588"/><path d="M33 20h38q8 0 8 8v13q0 8-8 8H33q-8 0-8-8V28q0-8 8-8z" fill="#0c1230"/><path d="M34 27h36v13H34z" fill="#2c50dc"/><path d="M38 37l8-8M46 37l5-5" stroke="#a9c0ff" stroke-width="3" stroke-linecap="round"/><path d="M71 20V2" stroke="#0c1230" stroke-width="3" stroke-linecap="round"/><circle cx="71" cy="0" r="4" fill="#ffc53d"/>',
+ wig:'<g fill="#fff" stroke="#c9d2f8" stroke-width="2"><circle cx="24" cy="58" r="7"/><circle cx="80" cy="58" r="7"/><circle cx="22" cy="45" r="8"/><circle cx="82" cy="45" r="8"/><circle cx="22" cy="31" r="8"/><circle cx="82" cy="31" r="8"/><circle cx="27" cy="18" r="9"/><circle cx="77" cy="18" r="9"/><circle cx="38" cy="8" r="10"/><circle cx="66" cy="8" r="10"/><circle cx="52" cy="5" r="11"/></g>',
+ crown:'<path d="M26 18 22-10 37 3 51-15 65 3 80-10 76 18z" fill="#ffc53d" stroke="#c98a0e" stroke-width="2" stroke-linejoin="round"/><path d="M26 12h50v7H26z" fill="#e39a10"/><circle cx="51" cy="6" r="4" fill="#f4502f"/><circle cx="22" cy="-11" r="3.500" fill="#fff"/><circle cx="51" cy="-16" r="3.500" fill="#fff"/><circle cx="80" cy="-11" r="3.500" fill="#fff"/>'};
+const mascot=(m,hat=myHat(),head)=>{const S='M68 34C66 16 34 14 34 34 34 54 74 56 74 78 74 90 64 96 56 96M32 114C34 132 66 134 66 114 66 94 26 92 26 70 26 58 36 52 44 52';
  const arms={hi:'M27 76Q8 70 6 50M74 82Q90 90 92 104',yes:'M27 76Q6 64 8 40M74 80Q96 66 93 40',no:'M27 76Q12 88 14 106M74 82Q88 92 86 108'}[m];
- return `<svg viewBox="-4 -8 108 168" width="100%" style="display:block" aria-hidden="true"><ellipse cx="50" cy="153" rx="34" ry="5" fill="#0a144a" opacity=".28"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M42 126v24h-8M58 126v24h8" stroke="#8f2410" stroke-width="6"/><path d="${arms}" stroke="#c93a1c" stroke-width="7"/><path d="${S}" stroke="#a92c11" stroke-width="22"/><path d="${S}" stroke="#f4502f" stroke-width="17"/><path d="M40 26Q46 19 54 20M30 66Q32 60 38 58" stroke="#ff9a80" stroke-width="4"/></g>
- <path d="M28 14Q30-4 52-4 74-4 75 14z" fill="#fff"/><path d="M27 12h49v7H27z" fill="#101a45"/><path d="M27 14.500h49v2H27z" fill="#ffc53d"/><path d="M26 19q-14 1-13 7 14 1 26-5z" fill="#101a45"/>
- <circle cx="42" cy="34" r="9" fill="#fff"/><circle cx="62" cy="34" r="9" fill="#fff"/><circle cx="43" cy="${m=='no'?37:34}" r="4.200" fill="#101a45"/><circle cx="61" cy="${m=='no'?37:34}" r="4.200" fill="#101a45"/>
+ return `<svg viewBox="${head?'6 -26 90 88':'-4 -8 108 168'}" width="100%" style="display:block;overflow:${head?'hidden':'visible'}" aria-hidden="true"><ellipse cx="50" cy="153" rx="34" ry="5" fill="#0a144a" opacity=".28"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M42 126v24h-8M58 126v24h8" stroke="#8f2410" stroke-width="6"/><path d="${arms}" stroke="#c93a1c" stroke-width="7"/><path d="${S}" stroke="#a92c11" stroke-width="22"/><path d="${S}" stroke="#f4502f" stroke-width="17"/><path d="M40 26Q46 19 54 20M30 66Q32 60 38 58" stroke="#ff9a80" stroke-width="4"/></g>
+ ${hat==='goggles'?'':`<circle cx="42" cy="34" r="9" fill="#fff"/><circle cx="62" cy="34" r="9" fill="#fff"/><circle cx="43" cy="${m=='no'?37:34}" r="4.200" fill="#101a45"/><circle cx="61" cy="${m=='no'?37:34}" r="4.200" fill="#101a45"/>`}
+ ${HATART[hat]||HATART.cap}
  ${m=='no'?'<path d="M46 53q6-6 12 0" fill="none" stroke="#5a1204" stroke-width="3.500" stroke-linecap="round"/>':'<path d="M43 48q9 13 18 1z" fill="#5a1204"/>'}</svg>`};
-const IC={col:'<path d="M4 14 20 4l16 10z"/><path d="M7 17h5v14H7zM17.500 17h5v14h-5zM28 17h5v14h-5zM4 33h32v4H4z"/>',case:'<path d="M14 11V6h12v5h9a2 2 0 0 1 2 2v8H3v-8a2 2 0 0 1 2-2zm3 0h6V9h-6zM3 23h14v4h6v-4h14v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill-rule="evenodd"/>',bag:'<path d="M6 13h28l2 23H4zM12 13a8 8 0 0 1 16 0h-3.500a4.500 4.500 0 0 0-9 0z"/>',key:'<path d="M13 9a11 11 0 1 0 10 15h5v5h5v-5h4v-6H23A11 11 0 0 0 13 9zm0 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill-rule="evenodd"/>',sign:'<path d="M20 3 38 35H2zM18 14v11h4V14zm0 13v4h4v-4z" fill-rule="evenodd"/>',scale:'<path d="M18.500 4h3v4h12v3h-1l5 13a7 6 0 0 1-13 0l5-13h-8v21h7v4h-17v-4h7V11h-8l5 13a7 6 0 0 1-13 0l5-13h-1V8h12z"/>',stamp:'<path d="M14 9a6 6 0 1 1 12 0c0 5-3 7-3 12h10v8H7v-8h10c0-5-3-7-3-12zM5 32h30v4H5z"/>',desk:'<path d="M6 4h20l8 8v24H6zM24 6v8h8M11 18h18v3H11zM11 24h18v3H11zM11 30h11v3H11z" fill-rule="evenodd"/>',coin:'<path d="M20 3a17 17 0 1 0 0 34 17 17 0 0 0 0-34zm8 11h-9a4.500 4.500 0 0 0-4 4h11v4H15a4.500 4.500 0 0 0 4 4h9v4h-9a9 9 0 0 1-9-8H7v-4h3a9 9 0 0 1 9-8h9z" fill-rule="evenodd"/>',mask:'<path d="M3 12q17-6 34 0 1 16-9 16-5 0-8-6-3 6-8 6-10 0-9-16zm7 5q4 5 8 1-4-4-8-1zm20 0q-4 5-8 1 4-4 8-1z" fill-rule="evenodd"/>',bulb:'<path d="M20 3a12 12 0 0 1 7 21.500V29H13v-4.500A12 12 0 0 1 20 3zM13 31h14v3H13zM16 35.500h8V38h-8z"/>',pen:'<path d="M27 4l9 9-20 20-12 3 3-12zM4 37h20v-2H6z"/>',tree:'<path d="M20 3a10 10 0 0 1 9 14 8 8 0 0 1-4 13h-3v8h-4v-8h-3a8 8 0 0 1-4-13A10 10 0 0 1 20 3z"/>',home:'<path d="M20 4 3 19h5v17h9V25h6v11h9V19h5z"/>',eye:'<path d="M20 9c9 0 15 7 17 11-2 4-8 11-17 11S5 24 3 20C5 16 11 9 20 9zm0 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" fill-rule="evenodd"/>',badge:'<path d="M20 3l14 5v11c0 9-6 15-14 18C12 34 6 28 6 19V8zm0 8-2.500 5.500-6 .6 4.500 4-1.300 5.900 5.300-3 5.300 3-1.300-5.900 4.500-4-6-.6z" fill-rule="evenodd"/>',helmet:'<path d="M4 25C4 14 11 8 20 8s16 6 16 17v2H4zM2 29h36v3H2zM12 32h4c0 3 8 3 8 0h4c0 7-16 7-16 0z"/>',drone:'<path d="M15 17h10v8H15zM9 11l8 7-2 2-8-7zM31 11l-8 7 2 2 8-7zM9 31l8-7-2-2-8 7zM31 31l-8-7 2-2 8 7zM2 8h13v3H2zM25 8h13v3H25zM2 31h13v3H2zM25 31h13v3H25z"/>',tick:'<path d="M5 21l6-6 6 6L30 8l6 6-19 19z"/>',lock:'<path d="M9 17v-4a11 11 0 0 1 22 0v4h3v20H6V17zm5 0h12v-4a6 6 0 0 0-12 0z" fill-rule="evenodd"/>'};
+const IC={flame:'<path d="M21 2c2 9 14 13 14 23a15 14 0 0 1-30 0c0-7 5-9 6-16 4 2 5 5 5 9 4-4 6-10 5-16z"/>',goal:'<path d="M20 3a17 17 0 1 0 0 34 17 17 0 0 0 0-34zm0 5a12 12 0 1 1 0 24 12 12 0 0 1 0-24zm0 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" fill-rule="evenodd"/>',flake:'<path d="M18 2h4v9l5-4 2 3-7 5.500v1l6.500-3 1-8.500 4 .5-.8 6 7-3.500 1.800 3.500-7 3.500 5.500 2.500-1.600 3.500-8-3.500L22 20l6.500 3 8-3.500 1.600 3.500-5.500 2.500 7 3.500-1.800 3.500-7-3.500.8 6-4 .5-1-8.500-6.500-3v1l7 5.500-2 3-5-4v9h-4v-9l-5 4-2-3 7-5.500v-1l-6.500 3-1 8.500-4-.5.8-6-7 3.500L.6 29l7-3.500L2 23l1.600-3.500 8 3.500 6.400-3-6.400-3-8 3.500L2 17l5.600-2.500-7-3.500 1.800-3.500 7 3.500-.8-6 4-.5 1 8.500 6.400 3v-1L11 10l2-3 5 4z"/>',col:'<path d="M4 14 20 4l16 10z"/><path d="M7 17h5v14H7zM17.500 17h5v14h-5zM28 17h5v14h-5zM4 33h32v4H4z"/>',case:'<path d="M14 11V6h12v5h9a2 2 0 0 1 2 2v8H3v-8a2 2 0 0 1 2-2zm3 0h6V9h-6zM3 23h14v4h6v-4h14v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill-rule="evenodd"/>',bag:'<path d="M6 13h28l2 23H4zM12 13a8 8 0 0 1 16 0h-3.500a4.500 4.500 0 0 0-9 0z"/>',key:'<path d="M13 9a11 11 0 1 0 10 15h5v5h5v-5h4v-6H23A11 11 0 0 0 13 9zm0 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill-rule="evenodd"/>',sign:'<path d="M20 3 38 35H2zM18 14v11h4V14zm0 13v4h4v-4z" fill-rule="evenodd"/>',scale:'<path d="M18.500 4h3v4h12v3h-1l5 13a7 6 0 0 1-13 0l5-13h-8v21h7v4h-17v-4h7V11h-8l5 13a7 6 0 0 1-13 0l5-13h-1V8h12z"/>',stamp:'<path d="M14 9a6 6 0 1 1 12 0c0 5-3 7-3 12h10v8H7v-8h10c0-5-3-7-3-12zM5 32h30v4H5z"/>',desk:'<path d="M6 4h20l8 8v24H6zM24 6v8h8M11 18h18v3H11zM11 24h18v3H11zM11 30h11v3H11z" fill-rule="evenodd"/>',coin:'<path d="M20 3a17 17 0 1 0 0 34 17 17 0 0 0 0-34zm8 11h-9a4.500 4.500 0 0 0-4 4h11v4H15a4.500 4.500 0 0 0 4 4h9v4h-9a9 9 0 0 1-9-8H7v-4h3a9 9 0 0 1 9-8h9z" fill-rule="evenodd"/>',mask:'<path d="M3 12q17-6 34 0 1 16-9 16-5 0-8-6-3 6-8 6-10 0-9-16zm7 5q4 5 8 1-4-4-8-1zm20 0q-4 5-8 1 4-4 8-1z" fill-rule="evenodd"/>',bulb:'<path d="M20 3a12 12 0 0 1 7 21.500V29H13v-4.500A12 12 0 0 1 20 3zM13 31h14v3H13zM16 35.500h8V38h-8z"/>',pen:'<path d="M27 4l9 9-20 20-12 3 3-12zM4 37h20v-2H6z"/>',tree:'<path d="M20 3a10 10 0 0 1 9 14 8 8 0 0 1-4 13h-3v8h-4v-8h-3a8 8 0 0 1-4-13A10 10 0 0 1 20 3z"/>',home:'<path d="M20 4 3 19h5v17h9V25h6v11h9V19h5z"/>',eye:'<path d="M20 9c9 0 15 7 17 11-2 4-8 11-17 11S5 24 3 20C5 16 11 9 20 9zm0 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" fill-rule="evenodd"/>',badge:'<path d="M20 3l14 5v11c0 9-6 15-14 18C12 34 6 28 6 19V8zm0 8-2.500 5.500-6 .6 4.500 4-1.300 5.900 5.300-3 5.300 3-1.300-5.900 4.500-4-6-.6z" fill-rule="evenodd"/>',helmet:'<path d="M4 25C4 14 11 8 20 8s16 6 16 17v2H4zM2 29h36v3H2zM12 32h4c0 3 8 3 8 0h4c0 7-16 7-16 0z"/>',drone:'<path d="M15 17h10v8H15zM9 11l8 7-2 2-8-7zM31 11l-8 7 2 2 8-7zM9 31l8-7-2-2-8 7zM31 31l-8-7 2-2 8 7zM2 8h13v3H2zM25 8h13v3H25zM2 31h13v3H2zM25 31h13v3H25z"/>',tick:'<path d="M5 21l6-6 6 6L30 8l6 6-19 19z"/>',lock:'<path d="M9 17v-4a11 11 0 0 1 22 0v4h3v20H6V17zm5 0h12v-4a6 6 0 0 0-12 0z" fill-rule="evenodd"/>'};
 const icon=(n,f)=>`<svg viewBox="0 0 40 40" fill="${f}" aria-hidden="true">${IC[n]}</svg>`;
 {let r='',c='';for(let i=0;i<64;i++){const x=i*19+(i*37%11),y=452-(i*53%46);r+=`<path d="M${x} ${y+30}Q${x-3} ${y-20} ${x+5} ${y-52}" fill="none"/><ellipse cx="${x+7}" cy="${y-62}" rx="4.500" ry="13" transform="rotate(12 ${x+7} ${y-62})" stroke="none"/>`}
 for(let i=0;i<13;i++){const x=40+i*94+(i*41%30),y=424-(i*29%26);c+=`<g transform="translate(${x} ${y})"><path d="M0 0v44" stroke="#2f6b3a" stroke-width="3"/>${[0,51,103,154,206,257,309].map(a=>`<path d="M0 0-6-17 0-13 6-17z" fill="#2b46d6" transform="rotate(${a})"/>`).join('')}<circle r="4.500" fill="#141c66"/></g>`}
@@ -1140,7 +1168,7 @@ $('rye').innerHTML=r;$('corn').innerHTML=c}
 
 /* ---------- Progress: kept in this browser, and in the viewer's private row when signed in ---------- */
 const GOAL=30,KEY='paragrahv1',KEY2='paragrahv-people',HOSTED=!!window.claude; /* inside Claude each account is one person; elsewhere people share a device */
-const clean=j=>({days:j&&j.days||{},done:j&&j.done||{},miss:j&&j.miss||{}}),get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const clean=j=>({days:j&&j.days||{},done:j&&j.done||{},miss:j&&j.miss||{},...(j&&j.hat&&j.hat.h?{hat:j.hat}:{})}),get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let who=get(KEY2),S=null,view='learn',ref=null;
 if(HOSTED||!who||!who.list||!who.list.length)who={cur:'p1',list:[{id:'p1',n:''}]}; /* p1 keeps the original key, so older progress still loads */
 if(!who.list.some(x=>x.id===who.cur))who.cur=who.list[0].id;
@@ -1148,9 +1176,40 @@ const keyOf=id=>id==='p1'?KEY:KEY+'-'+id,me=()=>who.list.find(x=>x.id===who.cur)
 let P=clean(get(keyOf(who.cur)));
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const total=(p=P)=>Object.values(p.days).reduce((a,b)=>a+b,0);
-const streak=(p=P)=>{let n=0,o=p.days[day()]?0:1;while(p.days[day(o)]){n++;o++}return n};
+/* Streak: every 7th day earns a freeze (2 at most) and a missed day uses one. Worked out from the days alone, so it is the same on every device. */
+const run=(p=P)=>{const k=Object.keys(p.days).filter(d=>p.days[d]>0&&/^\d{4}-\d\d-\d\d$/.test(d)).sort(),R={n:0,best:0,f:0,used:[]},now=day();if(!k.length)return R;
+ const [y,m,d]=k[0].split('-').map(Number),at=new Date(y,m-1,d,12);
+ for(let i=0;i<20000;i++){const x=at.getFullYear()+'-'+String(at.getMonth()+1).padStart(2,'0')+'-'+String(at.getDate()).padStart(2,'0');if(x>now)break;
+  if(p.days[x]>0){R.n++;R.best=Math.max(R.best,R.n);if(R.n%7===0&&R.f<2)R.f++}else if(x!==now){if(R.n&&R.f){R.f--;R.used.push(x)}else R.n=0}
+  at.setDate(at.getDate()+1)}return R};
+const streak=(p=P)=>run(p).n;
+/* ---------- Rewards: all worked out from saved progress, so nothing extra is stored except the chosen hat ---------- */
+const plus=(n,one,en,et,eo)=>n===1?[one,eo]:[en(n),et(n)];
+const BADGES=[
+ {id:'streak',i:'flame',t:['Steady','Järjepidev'],lv:[3,7,14,30,100],d:n=>[`Learn ${n} days in a row`,`Õpi ${n} päeva järjest`]},
+ {id:'lessons',i:'scale',t:['Law student','Õigustudeng'],lv:[1,10,25,50,70],d:n=>plus(n,'Finish your first lesson',n=>`Finish ${n} lessons`,n=>`Läbi ${n} tundi`,'Läbi esimene tund')},
+ {id:'units',i:'desk',t:['Chapter closer','Peatükimeister'],lv:[1,5,15,30],d:n=>plus(n,'Finish a whole chapter',n=>`Finish ${n} chapters`,n=>`Läbi ${n} peatükki`,'Läbi üks terve peatükk')},
+ {id:'perfect',i:'tick',t:['Flawless','Veatu'],lv:[1,5,15,40],d:n=>plus(n,'Finish a lesson with no mistakes',n=>`Finish ${n} lessons with no mistakes`,n=>`Läbi ${n} tundi vigadeta`,'Läbi üks tund vigadeta')},
+ {id:'fixed',i:'pen',t:['Second chance','Teine katse'],lv:[1,10,30,75],d:n=>plus(n,'Clear a mistake in practice',n=>`Clear ${n} mistakes in practice`,n=>`Paranda harjutades ${n} viga`,'Paranda harjutades üks viga')},
+ {id:'goal',i:'goal',t:['On target','Sihikindel'],lv:[1,7,30,100],d:n=>plus(n,`Reach ${GOAL} XP in a day`,n=>`Reach ${GOAL} XP on ${n} days`,n=>`Kogu ${n} päeval vähemalt ${GOAL} XP`,`Kogu ühe päevaga ${GOAL} XP`)},
+ {id:'big',i:'bulb',t:['Big day','Suur päev'],lv:[50,100,200],d:n=>[`Earn ${n} XP in one day`,`Kogu ühe päevaga ${n} XP`]},
+ {id:'xp',i:'coin',t:['Collector','Koguja'],lv:[100,500,1000,2500,5000],d:n=>[`Earn ${n} XP in total`,`Kogu kokku ${n} XP`]},
+ {id:'stages',i:'col',t:['All the way','Lõpuni välja'],lv:[1,2,3],d:n=>[['Finish one whole stage','Finish two whole stages','Finish all three stages'][n-1],['Läbi üks terve tase','Läbi kaks tervet taset','Läbi kõik kolm taset'][n-1]]}];
+const HATS=[
+ {id:'cap',t:['Student cap','Õpilasmüts']},
+ {id:'hard',t:['Hard hat','Ehituskiiver'],u:'work'},{id:'police',t:['Police cap','Politseimüts'],u:'police'},{id:'goggles',t:['FPV goggles','FPV-prillid'],u:'drone'},{id:'top',t:['Top hat','Silinder'],u:'smartT'},
+ {id:'winter',t:['Winter hat','Talvemüts'],d:['7 days in a row','7 päeva järjest'],ok:v=>v.streak>=7},
+ {id:'wig',t:['Judge’s wig','Kohtuniku parukas'],d:['10 lessons with no mistakes','10 tundi vigadeta'],ok:v=>v.perfect>=10},
+ {id:'crown',t:['Crown','Kroon'],d:['Finish every Basics lesson','Läbi kõik alused'],ok:v=>v.basics}];
+const LL=a=>L(a[0],a[1]);
+const tally=()=>{const d=Object.keys(P.done).filter(k=>LS[k]),x=Object.values(P.days),R=run(),st=g=>U.filter(u=>u.s===g).every(full);
+ return {streak:R.best,lessons:d.length,units:U.filter(full).length,perfect:d.filter(k=>P.done[k]>=100).length,fixed:Object.keys(P.miss).filter(k=>QS[k]&&!P.miss[k].o).length,goal:x.filter(n=>n>=GOAL).length,big:Math.max(0,...x),xp:total(),stages:[1,2,3].filter(st).length,basics:st(1),f:R.f}};
+const hatOk=(h,v)=>h.id==='cap'||(h.u?full(unit(h.u)):h.ok(v));
+const award=()=>{const v=tally(),b={};BADGES.forEach(x=>b[x.id]=x.lv.filter(n=>v[x.id]>=n).length);return {b,h:HATS.filter(h=>hatOk(h,v)).map(h=>h.id),f:v.f}};
+const myHat=()=>{const h=P.hat&&HATS.find(x=>x.id===P.hat.h);return h&&hatOk(h,tally())?h.id:'cap'};
+const medal=(i,l,m)=>`<span class="md ${l?l===m?'max':'on':''}">${icon(i,l?'#101a45':'var(--soft)')}</span>`;
 const missed=()=>Object.keys(P.miss).filter(k=>P.miss[k].o&&QS[k]);
-const merge=r=>{for(const k in r.days||{})P.days[k]=Math.max(P.days[k]||0,+r.days[k]||0);for(const k in r.done||{})P.done[k]=Math.max(P.done[k]||0,+r.done[k]||0);for(const k in r.miss||{}){const m=r.miss[k];if(m&&(!P.miss[k]||m.t>P.miss[k].t))P.miss[k]={o:m.o?1:0,t:+m.t||0}}};
+const merge=r=>{for(const k in r.days||{})P.days[k]=Math.max(P.days[k]||0,+r.days[k]||0);for(const k in r.done||{})P.done[k]=Math.max(P.done[k]||0,+r.done[k]||0);for(const k in r.miss||{}){const m=r.miss[k];if(m&&(!P.miss[k]||m.t>P.miss[k].t))P.miss[k]={o:m.o?1:0,t:+m.t||0}}if(r.hat&&r.hat.h&&(!P.hat||+r.hat.t>P.hat.t))P.hat={h:String(r.hat.h),t:+r.hat.t||0}};
 const local=()=>put(keyOf(who.cur),P);
 let busy=false,again=false;
 const sync=async()=>{if(!ref)return;if(busy){again=true;return}busy=true;
@@ -1167,9 +1226,9 @@ const unit=id=>U.find(u=>u.id===id),full=u=>u.L.every(l=>P.done[l.id]),isOpen=u=
 let stage=0;
 function home(){
  const t=P.days[day()]||0,st=streak(),n=nextLesson(),ms=missed(),any=total()>0;
- $('streak').textContent=st;$('xp').textContent=total();
+ $('heroM').innerHTML=mascot('hi');$('streak').textContent=st;$('xp').textContent=total();
  $('goalt').textContent=t>=GOAL?L(`Daily goal reached: ${t} XP`,`Päeva eesmärk täis: ${t} XP`):L(`Today: ${t} of ${GOAL} XP`,`Täna: ${t}/${GOAL} XP`);$('goalb').style.width=Math.min(100,t/GOAL*100)+'%';
- $('hint').textContent=!any?L('Short lessons on Estonian law, each one checked against the actual act.','Lühikesed tunnid Eesti seadustest. Iga reegli juures on link allikale.'):st&&!t?L(`Do one lesson today to keep your ${st}-day streak.`,`Tee täna üks tund, et su ${st}-päevane seeria ei katkeks.`):n?L('Next up: ','Järgmisena: ')+`${uT(n.u)}, ${quo(lT(n))}.`:L('You finished every lesson. Keep the rules fresh with practice.','Kõik tunnid on läbitud. Harjuta, et reeglid meeles püsiksid.');
+ $('hint').textContent=!any?L('Short lessons on Estonian law, each one checked against the actual act.','Lühikesed tunnid Eesti seadustest. Iga reegli juures on link allikale.'):st&&!t?(run().used.includes(day(1))?L('A streak freeze covered yesterday. ','Eilse päeva päästis seeriakaitse. '):'')+L(`Do one lesson today to keep your ${st}-day streak.`,`Tee täna üks tund, et su ${st}-päevane seeria ei katkeks.`):n?L('Next up: ','Järgmisena: ')+`${uT(n.u)}, ${quo(lT(n))}.`:L('You finished every lesson. Keep the rules fresh with practice.','Kõik tunnid on läbitud. Harjuta, et reeglid meeles püsiksid.');
  $('go').textContent=S&&S.paused?L('Resume lesson','Jätka tundi'):!any?L('Start first lesson','Alusta esimest tundi'):n?L('Continue','Jätka'):L('Practice','Harjuta');
  $('mc').hidden=!ms.length;$('mc').textContent=ms.length;
  const sg=stage||(n?n.u.s:3);
@@ -1188,10 +1247,14 @@ function rules(){const f=$('find').value.trim().toLowerCase();let h='';
   if(r.length)h+=`<h2>${uT(u)}</h2>`+r.map(q=>`<div class="rule"><p>${q.w}</p>${q.k=='match'?`<p>${q.o.map(p=>`<b>${p[0]}</b>: ${p[1]}`).join('<br>')}</p>`:''}${srcs(q.s)}</div>`).join('')});
  $('rl').innerHTML=h||`<p style="margin-top:24px">${f&&Object.keys(P.done).length?L('No rule matches that search.','Selle otsinguga reegleid ei leitud.'):L('Nothing here yet. Finish your first lesson and its rules will appear.','Siin pole veel midagi. Tee esimene tund ja selle reeglid ilmuvad siia.')}</p>`}
 let arm='';
-function mePage(){const n=me().n,k=Object.keys(P.done).filter(x=>LS[x]).length,st=streak();
+function mePage(){const n=me().n,k=Object.keys(P.done).filter(x=>LS[x]).length,R=run(),st=R.n;
  $('mn').textContent=n||L('Your progress','Sinu edenemine');$('mp').textContent=st?L(`${st}-day streak. Keep it going.`,`${st} ${inRow(st)}. Jätka samas vaimus.`):L('Finish a lesson today to start a streak.','Tee täna üks tund ja alusta seeriat.');
  $('ms').innerHTML=[[st,inRow(st)],[total(),'XP'],[k+'/'+Object.keys(LS).length,L('lessons','tundi')]].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
- $('wk').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const x=P.days[day(o)]||0;return `<div>${L(['Su','Mo','Tu','We','Th','Fr','Sa'],['P','E','T','K','N','R','L'])[d.getDay()]}<i class="${x?'on':''} ${o?'':'now'}">${x||'–'}</i></div>`}).join('');
+ $('wk').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const x=P.days[day(o)]||0,z=R.used.includes(day(o));return `<div>${L(['Su','Mo','Tu','We','Th','Fr','Sa'],['P','E','T','K','N','R','L'])[d.getDay()]}<i class="${x?'on':z?'ice':''} ${o?'':'now'}">${z?icon('flake','currentColor')+`<b class="sr">${L('Saved by a streak freeze','Seeriakaitse päästis päeva')}</b>`:x||'–'}</i></div>`}).join('');
+ $('fz').innerHTML=icon('flake','currentColor')+`<p><b>${L('Streak freezes','Seeriakaitsed')}: ${R.f}/2</b> ${L('Every 7th day of a streak earns one. It covers a day you miss, all by itself.','Iga 7. päev seerias annab ühe juurde. Kui mõni päev jääb vahele, päästab see seeria ise.')}</p>`;
+ const v=tally(),got=BADGES.reduce((a,b)=>a+b.lv.filter(n=>v[b.id]>=n).length,0);$('bc2').textContent=got+'/'+BADGES.reduce((a,b)=>a+b.lv.length,0);
+ $('bl').innerHTML=BADGES.map(b=>{const l=b.lv.filter(n=>v[b.id]>=n).length,m=b.lv.length,n=b.lv[Math.min(l,m-1)],c=Math.min(v[b.id],n);return `<li>${medal(b.i,l,m)}<div><b>${LL(b.t)}</b><small>${l===m?L('All levels done','Kõik tasemed käes'):L('Level ','Tase ')+l+'/'+m}</small><p>${LL(b.d(n))}</p><i><i style="width:${c/n*100}%"></i></i><small>${c}/${n}</small></div></li>`}).join('');
+ const cur=myHat();$('hl').innerHTML=HATS.map(h=>{const ok=hatOk(h,v);return `<button data-h="${h.id}" aria-pressed="${h.id===cur}" ${ok?'':'disabled'}><span class="${ok?'':'dim'}">${mascot('hi',h.id,1)}</span><b>${LL(h.t)}</b><small>${ok?h.id===cur?L('Wearing','Peas'):L('Tap to wear','Pane pähe'):h.u?L('Finish ','Läbi ')+quo(uT(unit(h.u))):LL(h.d)}</small></button>`}).join('');
  $('people').hidden=HOSTED;$('bp').textContent=HOSTED?L('Progress here is saved to your Claude account. Copy a backup to move it to the app on your phone.','Siin salvestatakse edenemine sinu Claude’i kontole. Varukoopiaga saad selle telefoni rakendusse tõsta.'):L('Progress is saved on this device only. Copy a backup now and then, or use it to move to a new phone.','Edenemine salvestatakse ainult selles seadmes. Tee aeg-ajalt varukoopia või kasuta seda uude telefoni kolimiseks.');
  if(HOSTED)return;$('renn').placeholder=n||L('Your name','Sinu nimi');
  $('pl').innerHTML=who.list.map(x=>{const p=x.id===who.cur?P:clean(get(keyOf(x.id)));return `<div class="who"><button data-p="${esc(x.id)}" aria-pressed="${x.id===who.cur}"><span class="av">${esc((x.n||'?').charAt(0).toUpperCase())}</span><span>${esc(x.n||L('No name yet','Nimi puudub'))}<small>${L(streak(p)+'-day streak',streak(p)+' '+inRow(streak(p)))}, ${total(p)} XP</small></span></button>${who.list.length>1&&x.id!==who.cur?`<button class="sub" data-del="${esc(x.id)}">${arm===x.id?L('Delete for good?','Kustutan jäädavalt?'):L('Remove','Eemalda')}</button>`:''}</div>`}).join('')}
@@ -1201,7 +1264,7 @@ function show(v){view=VIEWS.includes(v)?v:'learn';for(const s of VIEWS)$(s).hidd
 
 /* ---------- Lesson ---------- */
 const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const begin=(ids,lesson)=>{S={ids,lesson,queue:ids.slice(),right:0,first:0,seen:{},c:null};openPlay()};
+const begin=(ids,lesson)=>{S={aw:award(),ids,lesson,queue:ids.slice(),right:0,first:0,seen:{},c:null};openPlay()};
 const lock=v=>document.documentElement.classList.toggle('lock',!!v);
 const openPlay=()=>{S.paused=0;$('play').hidden=false;$('home').inert=true;lock(1);if(!S.c)deal();else draw()};
 function deal(){const id=S.queue[0],q=QS[id],n=q.o?q.o.length:0,r=[...Array(n).keys()];
@@ -1224,8 +1287,12 @@ function grade(){const c=S.c,q=QS[c.id],p=c.pick;c.ok=q.k=='mc'?p[0]===0:q.k=='t
  if(c.ok){S.right++;if(fresh)S.first++;if(P.miss[c.id]&&P.miss[c.id].o&&(fresh))P.miss[c.id]={o:0,t:Date.now()}}else P.miss[c.id]={o:1,t:Date.now()};
  local();draw()}
 function next(){const c=S.c;S.queue.shift();if(!c.ok)S.queue.push(c.id);if(S.queue.length)return deal();finish()}
-function finish(){const was=U.filter(isOpen),n=S.ids.length,x=(S.lesson?10:5)+S.first,l=S.lesson,d=day();P.days[d]=(P.days[d]||0)+x;if(l)P.done[l]=Math.max(P.done[l]||0,Math.round(S.first/n*100)||1);
- const u=l&&LS[l].u,whole=u&&!nextOf(u);S=null;save();home();$('play').hidden=true;$('home').inert=true;$('end').hidden=false;$('em').innerHTML=mascot('yes');
+let news=[];
+function finish(){const aw=S.aw||award(),was=U.filter(isOpen),n=S.ids.length,x=(S.lesson?10:5)+S.first,l=S.lesson,d=day();P.days[d]=(P.days[d]||0)+x;if(l)P.done[l]=Math.max(P.done[l]||0,Math.round(S.first/n*100)||1);
+ const u=l&&LS[l].u,whole=u&&!nextOf(u);S=null;save();home();$('play').hidden=true;$('home').inert=true;$('end').hidden=false;$('em').innerHTML=mascot('yes');$('es').hidden=false;$('en').innerHTML='';
+ const a2=award();news=BADGES.filter(b=>a2.b[b.id]>(aw.b[b.id]||0)).map(b=>{const l=a2.b[b.id];return [medal(b.i,l,l),LL(b.t)+(l>1?L(', level ',', tase ')+l:''),LL(b.d(b.lv[l-1]))]})
+  .concat(HATS.filter(h=>a2.h.includes(h.id)&&!aw.h.includes(h.id)).map(h=>[`<span class="hh">${mascot('hi',h.id,1)}</span>`,LL(h.t),L('New hat. Put it on from the Me tab.','Uus müts. Pane see pähe lehel „Mina“.')]));
+ if(a2.f>aw.f)news.push([medal('flake',1,1),L('Streak freeze','Seeriakaitse'),L('It will cover one day you miss.','See päästab ühe vahele jäänud päeva.')]);
  $('eh').textContent=whole?L('Unit finished!','Peatükk läbitud!'):l?L('Lesson done!','Tund tehtud!'):L('Nice practice!','Tubli harjutus!');const now=U.filter(u=>isOpen(u)&&!was.includes(u)).map(uT);if(l&&(now.length||whole))stage=0;
  $('ep').textContent=now.length?L('You opened ','Avasid: ')+now.join(L(' and ',' ja '))+'.':l?L(`${LS[l].t} is in your rulebook.`,`${quo(lT(LS[l]))} on nüüd sinu reegliraamatus.`):L('Those rules should stick a little better now.','Nüüd peaksid need reeglid paremini meeles püsima.');
  $('es').innerHTML=[['+'+x,'XP'],[Math.round(finish.f/n*100)+'%',L('first try','esimesel korral')],[streak(),inRow(streak())]].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');$('ec').focus()}
@@ -1240,7 +1307,9 @@ $('q').onclick=e=>{const b=e.target.closest('button');if(!b||!S||S.c.done)return
  const at=b.dataset.i!=null?`[data-i="${b.dataset.i}"]`:b.dataset.m?`[data-m="${b.dataset.m}"]`:null;draw();if(at){const n=$('q').querySelector(at);n&&!n.disabled&&n.focus({preventScroll:true})}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('paragrahv-lang',lang)}catch(x){}$('bm').textContent='';arm='';words();home();if(S&&!S.paused)draw()});
 $('check').onclick=mainBtn;$('x').onclick=close;
-$('ec').onclick=()=>{$('end').hidden=true;$('home').inert=false;lock(0);home()};
+$('ec').onclick=()=>{if(news.length){const n=news;news=[];$('em').innerHTML=mascot('yes');$('eh').textContent=n.length>1?L('New rewards!','Uued auhinnad!'):L('New reward!','Uus auhind!');$('ep').textContent='';$('es').hidden=true;
+  $('en').innerHTML='<ul class="new">'+n.map(x=>`<li>${x[0]}<div><b>${x[1]}</b>${x[2]}</div></li>`).join('')+'</ul>';$('end').scrollTop=0;return $('ec').focus({preventScroll:true})}
+ $('end').hidden=true;$('home').inert=false;lock(0);home()};
 addEventListener('keydown',e=>{if($('play').hidden||!S)return;if(e.key=='Escape')return close();
  if(e.key=='Enter'&&!$('check').disabled&&!e.target.closest('a')&&e.target!==$('x')&&e.target!==$('check')){e.preventDefault();mainBtn()}
  if(/^[1-9]$/.test(e.key)&&!S.c.done){const b=$('q').querySelectorAll('.opts .o,.tiles .o')[e.key-1];b&&b.click()}});
@@ -1251,6 +1320,7 @@ $('go').onclick=()=>{if(S&&S.paused)return openPlay();const n=nextLesson();n?beg
 $('pgo').onclick=practice;$('find').oninput=rules;
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.v);try{location.hash=b.dataset.v}catch(x){}scrollTo(0,0)}};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('hl').onclick=e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;P.hat={h:b.dataset.h,t:Date.now()};save();home();const n=$('hl').querySelector(`[data-h="${b.dataset.h}"]`);n&&n.focus({preventScroll:true})};
 $('pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)return switchTo(b.dataset.p);const d=b.dataset.del;if(arm!==d){arm=d;return mePage()}who.list=who.list.filter(x=>x.id!==d);try{localStorage.removeItem(keyOf(d))}catch(x){}switchTo(who.cur)};
 $('addf').onsubmit=e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return $('addn').focus();const id='p'+Date.now().toString(36);who.list.push({id,n});$('addn').value='';switchTo(id)};
 $('renf').onsubmit=e=>{e.preventDefault();const n=$('renn').value.trim();if(!n)return $('renn').focus();me().n=n;$('renn').value='';put(KEY2,who);home()};
@@ -1258,8 +1328,6 @@ $('bc').onclick=async()=>{const t='PARAGRAHV:'+btoa(JSON.stringify(P));$('bk').v
 $('br').onclick=()=>{try{const j=JSON.parse(atob($('bk').value.trim().replace(/^PARAGRAHV:/,'')));if(!j.days||!j.done)throw 0;merge(j);save();home();$('bk').value='';$('bm').textContent=L('Restored. Your best results from both were kept.','Taastatud. Alles jäid mõlema parimad tulemused.')}catch(x){$('bm').textContent=L('That does not look like a Paragrahv backup.','See ei paista olevat Paragrahvi varukoopia.')}};
 const hello=()=>{if(HOSTED||me().n)return;$('him').innerHTML=mascot('yes');$('hi').hidden=false;$('home').inert=true;lock(1)};
 $('hif').onsubmit=e=>{e.preventDefault();me().n=$('hin').value.trim()||L('Me','Mina');put(KEY2,who);$('hi').hidden=true;$('home').inert=false;lock(0);home();scrollTo(0,0)};
-$('heroM').innerHTML=mascot('hi');
-
 const start=d=>{words();home();show(d&&d.view||location.hash.slice(1));if(d&&d.S&&d.S.c&&QS[d.S.c.id]&&d.S.ids.every(i=>QS[i])){S=d.S;S.paused?home():openPlay()}hello()};
 const hot=window.claude&&claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({view,S}));

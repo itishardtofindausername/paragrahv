@@ -6,6 +6,10 @@ Short daily lessons on Estonian law. Plain HTML and JS, no build step, installab
 
 Open the site in Safari, tap Share, then "Add to Home Screen". It opens full screen and works offline.
 
+## Rewards
+
+Badges, hats and streak freezes are worked out from saved progress, so they need no extra data. The lists are `BADGES` and `HATS` in `index.html`.
+
 ## Languages
 
 Switch between English and Estonian with **EN | ET** at the top, inside a lesson, or in the **Me** tab. Progress is shared between the two.

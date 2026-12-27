@@ -137,6 +137,9 @@ claude-header b{font-size:22px;font-weight:800;margin-right:auto}
 #wk i.ice{background:#cfe0ff;color:#2141bd}#wk svg{width:20px;height:20px}
 #fz{display:flex;gap:12px;align-items:center;margin-top:16px}#fz svg{flex:none;width:30px;height:30px;color:var(--blue)}#fz b{color:var(--ink)}
 #me h2 small{font-size:16px;font-weight:600;color:var(--soft);margin-left:4px}
+#be{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:18px 6px}
+#be li{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2}#be b{margin-top:8px;font-size:15px}#be small{margin-top:3px;font-size:14px;color:var(--soft)}
+#be .none{grid-column:1/-1;align-items:flex-start;text-align:left;color:var(--soft);line-height:1.5}#bm2{margin-top:16px}
 #bl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px 28px}
 #bl li{display:flex;gap:14px}#bl li>div{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 #bl b{font-size:18px;line-height:1.2}#bl small{font-size:14px;font-weight:600;color:var(--soft)}#bl p{grid-column:1/-1;font-size:16px;line-height:1.3}
@@ -166,7 +169,8 @@ claude-header b{font-size:22px;font-weight:800;margin-right:auto}
 </style>
 <section id="me" class="page" hidden><div class="in"><h1 id="mn"></h1><p id="mp"></p><div id="ms"></div><div id="wk" role="group" data-al="Viimased seitse päeva" aria-label="Last seven days"></div>
 <div id="fz"></div>
-<h2><span data-et="Märgid">Badges</span> <small id="bc2"></small></h2><ul id="bl"></ul>
+<h2><span data-et="Teenitud märgid">Badges earned</span> <small id="bc2"></small></h2><ul id="be"></ul><button class="sub" id="bm2" hidden></button>
+<h2 id="bnh" data-et="Järgmised märgid">Next badges</h2><ul id="bl"></ul>
 <h2 data-et="Mütsid">Hats</h2><p data-et="Teeni juurde ja vali, mida § kannab.">Earn more and choose what § wears.</p><div id="hl"></div>
 <h2 data-et="Keel">Language</h2><div class="lang wide" role="group" aria-label="Language / Keel"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="et" lang="et">Eesti keel</button></div>
 <div id="people"><h2 data-et="Selle seadme kasutajad">People on this device</h2><p data-et="Igaühel on oma seeria, XP, tunnid ja vead. Kui teil on kummalgi oma telefon, on teil ka oma rakendus. See siin on ühe telefoni jagamiseks.">Everyone has their own streak, XP, lessons and mistakes. On your own phones you each have your own app, so this is for sharing one.</p><div id="pl"></div>
@@ -1246,19 +1250,24 @@ function rules(){const f=$('find').value.trim().toLowerCase();let h='';
  U.forEach(u=>{const r=u.L.filter(l=>P.done[l.id]).flatMap(l=>l.Q).map(tq).filter(q=>!f||(q.w+q.q+q.s+(q.o||[]).flat().join(' ')).toLowerCase().includes(f));
   if(r.length)h+=`<h2>${uT(u)}</h2>`+r.map(q=>`<div class="rule"><p>${q.w}</p>${q.k=='match'?`<p>${q.o.map(p=>`<b>${p[0]}</b>: ${p[1]}`).join('<br>')}</p>`:''}${srcs(q.s)}</div>`).join('')});
  $('rl').innerHTML=h||`<p style="margin-top:24px">${f&&Object.keys(P.done).length?L('No rule matches that search.','Selle otsinguga reegleid ei leitud.'):L('Nothing here yet. Finish your first lesson and its rules will appear.','Siin pole veel midagi. Tee esimene tund ja selle reeglid ilmuvad siia.')}</p>`}
-let arm='';
+let arm='',allB=false;
 function mePage(){const n=me().n,k=Object.keys(P.done).filter(x=>LS[x]).length,R=run(),st=R.n;
  $('mn').textContent=n||L('Your progress','Sinu edenemine');$('mp').textContent=st?L(`${st}-day streak. Keep it going.`,`${st} ${inRow(st)}. Jätka samas vaimus.`):L('Finish a lesson today to start a streak.','Tee täna üks tund ja alusta seeriat.');
  $('ms').innerHTML=[[st,inRow(st)],[total(),'XP'],[k+'/'+Object.keys(LS).length,L('lessons','tundi')]].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
  $('wk').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const x=P.days[day(o)]||0,z=R.used.includes(day(o));return `<div>${L(['Su','Mo','Tu','We','Th','Fr','Sa'],['P','E','T','K','N','R','L'])[d.getDay()]}<i class="${x?'on':z?'ice':''} ${o?'':'now'}">${z?icon('flake','currentColor')+`<b class="sr">${L('Saved by a streak freeze','Seeriakaitse päästis päeva')}</b>`:x||'–'}</i></div>`}).join('');
  $('fz').innerHTML=icon('flake','currentColor')+`<p><b>${L('Streak freezes','Seeriakaitsed')}: ${R.f}/2</b> ${L('Every 7th day of a streak earns one. It covers a day you miss, all by itself.','Iga 7. päev seerias annab ühe juurde. Kui mõni päev jääb vahele, päästab see seeria ise.')}</p>`;
  const v=tally(),got=BADGES.reduce((a,b)=>a+b.lv.filter(n=>v[b.id]>=n).length,0);$('bc2').textContent=got+'/'+BADGES.reduce((a,b)=>a+b.lv.length,0);
- $('bl').innerHTML=BADGES.map(b=>{const l=b.lv.filter(n=>v[b.id]>=n).length,m=b.lv.length,n=b.lv[Math.min(l,m-1)],c=Math.min(v[b.id],n);return `<li>${medal(b.i,l,m)}<div><b>${LL(b.t)}</b><small>${l===m?L('All levels done','Kõik tasemed käes'):L('Level ','Tase ')+l+'/'+m}</small><p>${LL(b.d(n))}</p><i><i style="width:${c/n*100}%"></i></i><small>${c}/${n}</small></div></li>`}).join('');
+ /* highest level of each badge first, then the lower levels */
+ const won=BADGES.flatMap(b=>{const l=b.lv.filter(n=>v[b.id]>=n).length;return b.lv.slice(0,l).map((n,j)=>({b,n,j,back:l-1-j}))}).sort((x,y)=>x.back-y.back||y.j-x.j),few=won.length>9&&!allB;
+ $('be').innerHTML=won.slice(0,few?9:99).map(x=>`<li>${medal(x.b.i,1,1)}<b>${LL(x.b.t)}</b><small>${LL(x.b.d(x.n))}</small></li>`).join('')||`<li class="none">${L('None yet. Finish your first lesson to earn one.','Veel mitte ühtegi. Esimese saad kohe, kui läbid esimese tunni.')}</li>`;
+ $('bm2').hidden=won.length<10;$('bm2').textContent=allB?L('Show fewer','Näita vähem'):L('Show all ','Näita kõiki: ')+won.length;
+ const todo=BADGES.filter(b=>v[b.id]<b.lv[b.lv.length-1]);$('bnh').hidden=!todo.length;
+ $('bl').innerHTML=todo.map(b=>{const l=b.lv.filter(n=>v[b.id]>=n).length,n=b.lv[l],c=v[b.id];return `<li>${medal(b.i,0,1)}<div><b>${LL(b.t)}</b><small>${L('Level ','Tase ')+(l+1)+'/'+b.lv.length}</small><p>${LL(b.d(n))}</p><i><i style="width:${c/n*100}%"></i></i><small>${c}/${n}</small></div></li>`}).join('');
  const cur=myHat();$('hl').innerHTML=HATS.map(h=>{const ok=hatOk(h,v);return `<button data-h="${h.id}" aria-pressed="${h.id===cur}" ${ok?'':'disabled'}><span class="${ok?'':'dim'}">${mascot('hi',h.id,1)}</span><b>${LL(h.t)}</b><small>${ok?h.id===cur?L('Wearing','Peas'):L('Tap to wear','Pane pähe'):h.u?L('Finish ','Läbi ')+quo(uT(unit(h.u))):LL(h.d)}</small></button>`}).join('');
  $('people').hidden=HOSTED;$('bp').textContent=HOSTED?L('Progress here is saved to your Claude account. Copy a backup to move it to the app on your phone.','Siin salvestatakse edenemine sinu Claude’i kontole. Varukoopiaga saad selle telefoni rakendusse tõsta.'):L('Progress is saved on this device only. Copy a backup now and then, or use it to move to a new phone.','Edenemine salvestatakse ainult selles seadmes. Tee aeg-ajalt varukoopia või kasuta seda uude telefoni kolimiseks.');
  if(HOSTED)return;$('renn').placeholder=n||L('Your name','Sinu nimi');
  $('pl').innerHTML=who.list.map(x=>{const p=x.id===who.cur?P:clean(get(keyOf(x.id)));return `<div class="who"><button data-p="${esc(x.id)}" aria-pressed="${x.id===who.cur}"><span class="av">${esc((x.n||'?').charAt(0).toUpperCase())}</span><span>${esc(x.n||L('No name yet','Nimi puudub'))}<small>${L(streak(p)+'-day streak',streak(p)+' '+inRow(streak(p)))}, ${total(p)} XP</small></span></button>${who.list.length>1&&x.id!==who.cur?`<button class="sub" data-del="${esc(x.id)}">${arm===x.id?L('Delete for good?','Kustutan jäädavalt?'):L('Remove','Eemalda')}</button>`:''}</div>`}).join('')}
-const switchTo=id=>{if(id!==who.cur){stage=0;local();who.cur=id;S=null;P=clean(get(keyOf(id)))}put(KEY2,who);arm='';home()};
+const switchTo=id=>{if(id!==who.cur){allB=false;stage=0;local();who.cur=id;S=null;P=clean(get(keyOf(id)))}put(KEY2,who);arm='';home()};
 const VIEWS=['learn','practice','rules','me'];
 function show(v){view=VIEWS.includes(v)?v:'learn';for(const s of VIEWS)$(s).hidden=s!==view;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 
@@ -1320,6 +1329,7 @@ $('go').onclick=()=>{if(S&&S.paused)return openPlay();const n=nextLesson();n?beg
 $('pgo').onclick=practice;$('find').oninput=rules;
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.v);try{location.hash=b.dataset.v}catch(x){}scrollTo(0,0)}};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('bm2').onclick=()=>{allB=!allB;mePage()};
 $('hl').onclick=e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;P.hat={h:b.dataset.h,t:Date.now()};save();home();const n=$('hl').querySelector(`[data-h="${b.dataset.h}"]`);n&&n.focus({preventScroll:true})};
 $('pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)return switchTo(b.dataset.p);const d=b.dataset.del;if(arm!==d){arm=d;return mePage()}who.list=who.list.filter(x=>x.id!==d);try{localStorage.removeItem(keyOf(d))}catch(x){}switchTo(who.cur)};
 $('addf').onsubmit=e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return $('addn').focus();const id='p'+Date.now().toString(36);who.list.push({id,n});$('addn').value='';switchTo(id)};
